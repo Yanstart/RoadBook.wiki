@@ -9,7 +9,7 @@ Jacobs Alexis | [pseudo] | [Lien US] | [Lien US]
 Yando Noël | [pseudo] | [Lien US] | [Lien US] 
 GAY Edward | [pseudo] | [Lien US] | [Lien US] 
 zanmo wilfried | zawil-10 | [Lien US] | [Lien US]  
-BONGARTZ Maxime | [pseudo] | [Lien US] | [Lien US]   
+BONGARTZ Maxime | Maxion38 | [Lien US] | [Lien US]   
 
 
 # Wiki du Projet RoadBook
