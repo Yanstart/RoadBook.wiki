@@ -15,7 +15,7 @@ BONGARTZ Maxime | Maxion38 | [Lien US] | [Lien US]
 # Wiki du Projet RoadBook
 
 ## Table des matières (lien à mettre à jour)
-[Lien vers le cahier de charge](https://docs.google.com/document/d/16odLgtYcOYt3v4H4w08T9CXnoeRtIXWL/edit?usp=drive_link&ouid=114329953205856114856&rtpof=true&sd=true)
+[Lien vers le cahier de charge](https://docs.google.com/document/d/16odLgtYcOYt3v4H4w08T9CXnoeRtIXWL/edit?usp=sharing&ouid=114329953205856114856&rtpof=true&sd=true)
 1. [Sujet et Groupe](docs/sujet-et-groupe.md)
 2. [Analyse des besoins](docs/analyse-besoins/README.md)
    - [Description du client](docs/analyse-besoins/description-client.md)
