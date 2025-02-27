@@ -1,46 +1,49 @@
+```markdown
 # 📌 Backlog & User Stories – Projet RoadBook
 
 ---
 
 ## 1. Liste des utilisateurs
 
-Lors de l’inscription sur la plateforme RoadBook, chaque utilisateur choisit son rôle parmi les profils disponibles. L’application couvre plusieurs types d’utilisateurs, chacun ayant des droits et fonctionnalités spécifiques.
+Lors de l’inscription sur la plateforme RoadBook, chaque utilisateur choisit son rôle parmi les profils disponibles. L’application couvre plusieurs types d’utilisateurs, chacun ayant des droits et fonctionnalités spécifiques adaptés à ses besoins.
 
-- **Apprenti conducteur (Élève)**
-  - Peut enregistrer ses sessions de conduite (manuellement ou automatiquement via géolocalisation).
-  - Accède aux indicateurs de progression et feedback de son guide/moniteur.
-  - Peut suivre des cours théoriques et pratiques disponibles sur la plateforme.
+### **Apprenti conducteur (Élève)**
+- Peut enregistrer ses sessions de conduite (manuellement ou automatiquement via géolocalisation) pour un suivi précis de sa formation.
+- Accède aux indicateurs de progression et reçoit des retours personnalisés de son guide ou moniteur sur les compétences acquises et à améliorer.
+- Peut suivre des cours théoriques et pratiques disponibles sur la plateforme pour compléter son apprentissage en toute autonomie.
+- Peut consulter son RoadBook numérique et télécharger ses attestations et rapports de progression.
 
-- **Guide / Mentor (Accompagnateur)**
-  - Valide les sessions de conduite de l’apprenti qu’il accompagne.
-  - Peut ajouter des commentaires et suggestions après chaque trajet.
-  - Planifie les prochaines sorties et suit la progression de l’élève.
+### **Guide / Mentor (Accompagnateur)**
+- Valide les sessions de conduite de l’apprenti qu’il accompagne et peut ajouter des commentaires détaillés après chaque trajet.
+- Peut planifier les prochaines sorties en fonction de la progression de l’élève et lui proposer des axes d’amélioration.
+- Dispose d’un accès dédié à la plateforme pour voir le journal des sessions, noter les points positifs et indiquer les aspects à retravailler.
 
-- **Moniteur d’auto-école**
-  - Gère plusieurs élèves et suit leur progression pédagogique.
-  - Valide les compétences acquises et fournit des recommandations.
-  - Peut générer des rapports et attestations de suivi.
+### **Moniteur d’auto-école**
+- Gère plusieurs élèves et suit leur progression pédagogique via un tableau de bord détaillé.
+- Valide les compétences acquises et fournit des recommandations adaptées à chaque apprenti en fonction de ses performances.
+- Peut générer des rapports et attestations de suivi conformes aux exigences administratives.
+- Planifie et assigne des sessions de conduite en tenant compte des créneaux disponibles et des besoins spécifiques des élèves.
 
-- **Administrateur**
-  - Gère la plateforme en supervisant les comptes et rôles des utilisateurs.
-  - Peut modérer les contenus et valider des partenariats.
-  - A accès aux statistiques globales et aux paramètres avancés.
+### **Administrateur**
+- Gère la plateforme en supervisant les comptes, rôles et autorisations des utilisateurs.
+- Peut modérer les contenus, approuver ou supprimer des discussions et valider des partenariats avec des auto-écoles.
+- A accès aux statistiques globales et aux paramètres avancés pour optimiser l’expérience utilisateur et assurer la conformité aux réglementations en vigueur.
 
 ---
 
 ## 2. EPICs
 
-Chaque EPIC regroupe une logique fonctionnelle principale du projet. Voici la liste des EPICs définies :
+Chaque EPIC regroupe une logique fonctionnelle principale du projet.
 
 | **ID**  | **EPIC**                                      | **Description**  |
 |---------|----------------------------------------------|----------------|
-| EP001   | **Gestion Numérique du RoadBook**           | Digitalisation du carnet de suivi, enregistrement et validation des sessions. |
-| EP002   | **Suivi Personnalisé & Notifications**      | Suivi du parcours d’apprentissage avec rappels et indicateurs de progression. |
-| EP003   | **Ressources Pédagogiques**                 | Intégration de vidéos, fiches pratiques et tests interactifs. |
-| EP004   | **Planification & Réservation**             | Gestion des créneaux d’apprentissage et synchronisation avec Google Calendar. |
-| EP005   | **Support Administratif**                   | Automatisation des tâches liées au permis de conduire (documents, validation). |
-| EP006   | **Chat & Assistance IA**                    | Plateforme de discussion et assistant IA pour un apprentissage interactif. |
-| EP007   | **Marketplace & Publicité**                 | Espace d’achat et vente de services liés à l’auto-école. |
+| EP001   | **Gestion Numérique du RoadBook**           | Digitalisation du carnet de suivi, enregistrement et validation des sessions. Assure la conformité avec les réglementations et permet une consultation simplifiée des trajets passés. |
+| EP002   | **Suivi Personnalisé & Notifications**      | Suivi du parcours d’apprentissage avec rappels intelligents, indicateurs de progression et analyse des performances pour offrir une expérience d’apprentissage optimale. |
+| EP003   | **Ressources Pédagogiques**                 | Intégration de vidéos, fiches pratiques et tests interactifs pour renforcer les compétences des élèves en dehors des sessions de conduite. |
+| EP004   | **Planification & Réservation**             | Gestion des créneaux d’apprentissage et synchronisation avec Google Calendar, simplifiant l’organisation des séances de conduite pour les élèves et les moniteurs. |
+| EP005   | **Support Administratif**                   | Automatisation des tâches administratives liées au permis de conduire (génération de documents, suivi de dossiers, gestion des attestations, etc.). |
+| EP006   | **Chat & Assistance IA**                    | Plateforme de discussion entre élèves et moniteurs avec intégration d’un assistant IA capable de répondre aux questions et d’orienter les utilisateurs. |
+| EP007   | **Marketplace & Publicité**                 | Espace d’achat et vente de services liés à l’auto-école : location de véhicules, formations avancées, équipements de conduite, etc. |
 
 📌 **Chaque EPIC est accompagnée de maquettes illustrant l’expérience utilisateur.**
 
@@ -48,8 +51,7 @@ Chaque EPIC regroupe une logique fonctionnelle principale du projet. Voici la li
 
 ## 3. User Stories
 
-📌 **Le backlog est hébergé sur [GitHub Projects](https://github.com/orgs/EphecLLN/projects/4/views/1).**  
-Les User Stories sont organisées par EPIC et triées selon leur priorité et complexité.
+📌 **Le backlog est hébergé sur GitHub Projects.**
 
 | **ID**   | **User Story** | **EPIC** | **Urgence** |
 |---------|---------------|----------|------------|
@@ -82,31 +84,6 @@ Chaque User Story suit une structure rigoureuse :
   - Then (Résultat attendu)
   - **Cas d’erreur** à prévoir
 
----
+📌 **Mise à jour continue :** Ce document évoluera en fonction des tests et retours utilisateurs pour optimiser la plateforme RoadBook.
+```
 
-### 📌 Tâches Techniques associées aux US
-
-Avant implémentation, chaque US est découpée en tâches techniques :
-
-- **Dépendances techniques** : API, DB, Librairies à utiliser.
-- **Complexité/Durée estimée** : Aide à planifier et comparer avec l’effort réel.
-
-Exemple :
-```markdown
-#### US004 - Indicateurs de Progression
-📌 **Description :** Ajout d’un tableau de bord affichant les indicateurs de progression basés sur les sessions passées.
-
-📌 **Dépendances :**  
-- Connexion à la base de données des sessions.  
-- Calcul des indicateurs de progression (ex: taux de réussite).  
-- Affichage sous forme de graphiques et statistiques.
-
-📌 **Tâches techniques :**  
-1. **Backend** : Implémentation API pour récupérer les données des sessions.  
-2. **Frontend** : Intégration des graphiques via Chart.js ou D3.js.  
-3. **Tests** : Vérification du bon affichage et validation des calculs.
-
-📌 **Critères d’acceptation :**  
-- L’utilisateur peut voir ses progrès sous forme de graphiques.  
-- Les indicateurs sont calculés dynamiquement en fonction des sessions validées.  
-- Les erreurs sont gérées correctement (ex: absence de données).  
