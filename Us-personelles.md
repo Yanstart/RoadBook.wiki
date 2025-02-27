@@ -12,7 +12,7 @@ Pour rappel, les **US individuelles**, à valider avec un coach, sont :
 * relativement prioritaires, pour qu'elle soit réalisées tôt dans le projet
 * pour lesquelles l'analyse et le testing seront particulièrement soignés
 * pour lesquelles vous réaliserez une vidéo individuelle simple de présentation complète (max 10 min)
-(voir : https://github.com/EphecLLN/Dev-Web-2024/wiki/US-personelles-videos)
+(voir : https://github.com/yanstart/roadbook/wiki/US-personelles-videos)
 
 Pour rappel, une **US analysée** comporte :
 - un **nom correct** (Le titre est sous forme "en tant que …, je souhaite… afin de…")
