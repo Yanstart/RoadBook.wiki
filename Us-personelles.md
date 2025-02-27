@@ -4,74 +4,54 @@
 + Chaque étudiant indique ici quelle est sa US personnelle et indique le lien pour pouvoir accéder à sa description.
 ```
 
-Pour rappel, les **US individuelles**, à valider avec un coach, sont :
-* spécifiques à votre projet (pas générique comme une page de login ou de changement de mot de passe par exemple)
-* "intéressantes", c'est-à-dire qui fait intervenir des compétences pertinentes, avec backend et frontend
-* pas trop courtes. (Même si en tant qu'US ce ne doit pas être trop gros.)
-* décrites et implémentées par un seul étudiant, pour permettre de valider ses compétences
-* relativement prioritaires, pour qu'elle soit réalisées tôt dans le projet
-* pour lesquelles l'analyse et le testing seront particulièrement soignés
-* pour lesquelles vous réaliserez une vidéo individuelle simple de présentation complète (max 10 min)
-(voir : https://github.com/yanstart/roadbook/wiki/US-personelles-videos)
+## 1. Liste des US personnelles par étudiant avec les liens pour y accéder
 
-Pour rappel, une **US analysée** comporte :
-- un **nom correct** (Le titre est sous forme "en tant que …, je souhaite… afin de…")
-- un **code unique**, il faut pouvoir les **TRIER PAR ORDRE DE PRIORITE** toutes les US du projet, chacune avec un code ou numéro ou nom unique permettant d'ordonner.
-- la **valeur** pour le client
-- une **description textuelle** claire et complète, accompagnée de maquettes, définissant précisément la US, notamment son début et sa fin.
-- les US sont **bien découpées**. Une US devrait porter sur un (et un seul) ajout fonctionnel utile au client. Idéalement une US devrait pouvoir être implémentée en une journée.
-- la **référence** aux autres US liées, à faire avant ou après, est indiquée pour bien comprendre le contexte
-- les **critères d'acceptation** clairs et complets, sous forme de scénario (voire de checklist), permettant de définir précisément si une US est bien implémentée, complètement (attention aux cas d'erreurs également)
+### Étudiant 1 : [Nom]
+- **Titre** : En tant qu’[utilisateur spécifique], je veux [fonctionnalité] afin de [bénéfice].
+- **Code unique** : `US-001`
+- **Lien vers la description complète** : [Lien vers la documentation]
 
-Fournir également (probablement dans le gestionnaire de tâches) avant d'implémenter : 
-- une découpe en **tâches techniques** avec les infos nécessaires à l'implémentation, notamment les dépendances techniques de la US : prérequis, endpoints API, tables de la DB, librairies utilisées, ...
-- la **complexité/durée** estimée, pour aider à planifier le développement et pour comparer par la suite avec l'effort réellement apporté
+### Étudiant 2 : [Nom]
+- **Titre** : En tant qu’[utilisateur spécifique], je veux [fonctionnalité] afin de [bénéfice].
+- **Code unique** : `US-002`
+- **Lien vers la description complète** : [Lien vers la documentation]
 
-# 1. Liste des US personnelles par étudiant avec les liens pour y accéder
+### Étudiant 3 : [Nom]
+- **Titre** : En tant qu’[utilisateur spécifique], je veux [fonctionnalité] afin de [bénéfice].
+- **Code unique** : `US-003`
+- **Lien vers la description complète** : [Lien vers la documentation]
 
+### Étudiant 4 : [Nom]
+- **Titre** : En tant qu’[utilisateur spécifique], je veux [fonctionnalité] afin de [bénéfice].
+- **Code unique** : `US-004`
+- **Lien vers la description complète** : [Lien vers la documentation]
 
+### Étudiant 5 : [Nom]
+- **Titre** : En tant qu’[utilisateur spécifique], je veux [fonctionnalité] afin de [bénéfice].
+- **Code unique** : `US-005`
+- **Lien vers la description complète** : [Lien vers la documentation]
 
+### Étudiant 6 : [Nom]
+- **Titre** : En tant qu’[utilisateur spécifique], je veux [fonctionnalité] afin de [bénéfice].
+- **Code unique** : `US-006`
+- **Lien vers la description complète** : [Lien vers la documentation]
 
+## 2. Critères pour une US bien définie
+- Un **nom correct** sous forme « En tant que…, je veux… afin de… ».
+- Un **code unique** permettant de trier et prioriser toutes les US du projet.
+- Une **valeur claire** pour le client.
+- Une **description complète**, incluant des maquettes et précisant où commence et où s’arrête la fonctionnalité.
+- Une **découpe bien pensée** : chaque US doit concerner un seul ajout fonctionnel, réalisable en une journée.
+- Une **référence aux autres US liées** pour comprendre leur dépendance.
+- Des **critères d’acceptation clairs**, sous forme de scénarios/tests, pour valider son implémentation.
 
+## 3. Avant d'implémenter
+- **Découpage en tâches techniques** :
+  - Prérequis
+  - Endpoints API
+  - Tables de la base de données
+  - Librairies utilisées
+- **Estimation de la complexité et durée de développement**.
+- **Planification de l’intégration et des tests**.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Chaque étudiant doit valider son US avec un coach avant de commencer le développement et s’assurer que la description est complète et respectée tout au long du projet.
