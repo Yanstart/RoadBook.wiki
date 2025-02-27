@@ -1,15 +1,15 @@
-# Dev Web - Groupe [4] - Projet [RoadBook(plateforme de suivi des parcourts de conduites]  
+# Dev Web - Groupe 4 - Projet RoadBook(plateforme de suivi des parcourts de conduites
 
 ## Membres du groupe
 
 Nom | Pseudo Github | US personnelle décrite | US personelle implémentée 
 --- | ------------- | ---------- | -------------- 
-[Ozcelik Baris] | [pseudo] | [Lien US] | [Lien US] 
-[Jacobs Alexis] | [pseudo] | [Lien US] | [Lien US] 
-[Yando Noël] | [pseudo] | [Lien US] | [Lien US] 
-[GAY Edward] | [pseudo] | [Lien US] | [Lien US] 
-[zanmo wilfried] | [pseudo] | [Lien US] | [Lien US]  
-[BONGARTZ Maxime] | [pseudo] | [Lien US] | [Lien US]   
+Ozcelik Baris | [pseudo] | [Lien US] | [Lien US] 
+Jacobs Alexis | [pseudo] | [Lien US] | [Lien US] 
+Yando Noël | [pseudo] | [Lien US] | [Lien US] 
+GAY Edward | [pseudo] | [Lien US] | [Lien US] 
+zanmo wilfried | zawil-10 | [Lien US] | [Lien US]  
+BONGARTZ Maxime | [pseudo] | [Lien US] | [Lien US]   
 
 
 ## Description du projet
