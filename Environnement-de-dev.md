@@ -201,7 +201,7 @@ Si l'application ne se lance pas correctement avec Expo:
 Si vous rencontrez des difficultés:
 1. Consultez cette documentation
 2. Recherchez des solutions en ligne
-3. Demandez de l'aide à vos collègues via le canal Teams dédié
-4. Si vous êtes vraiment bloqué, contactez le responsable technique du projet
+3. Demandez de l'aide à vos collègues/camarades via le canal discord/Teams dédié
+4. Si vous êtes vraiment bloqué, contactez le responsable technique du projet (prof)
 
 N'hésitez pas à contribuer à améliorer cette documentation si vous identifiez des points à clarifier!
