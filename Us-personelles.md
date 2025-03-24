@@ -170,31 +170,55 @@ La liste suivante recense toutes les User Stories (US) individuelles identifiée
 
 ## US06 - En tant qu’utilisateur, je souhaite consulter une marketplace de services et accessoires automobiles afin de trouver facilement ce dont j’ai besoin pour ma formation et mon véhicule.
 
-**Code :** US06  
-**Description :** Cette user story introduit une section **Marketplace** dans l’application RoadBook. Il s’agit d’un espace où sont listés des **produits et services liés à l’automobile** et plus spécifiquement à l’apprentissage de la conduite. L’utilisateur peut parcourir des offres classées par catégories, par exemple : *Formations & Cours* (stages de conduite avancée, cours de code de la route en ligne…), *Assurances & Services* (offres d’assurance temporaire pour apprentis, location de véhicules à double commande, rendez-vous d’entretien auto…), *Accessoires* (accessoires pour élèves conducteurs : rétroviseurs additionnels, panneaux "L" à fixer sur la voiture, applications mobile de code de la route, etc.). Dans le POC, la marketplace sera **démonstrative** : on y affichera une liste de quelques articles fictifs ou réels en exemple, sans aller jusqu’à implémenter tout le paiement en ligne. Par exemple, un article "Kit apprentissage (2 rétroviseurs + panneau L)" avec un prix indicatif, ou un service "Cours de conduite sur terrain privé – 50€ par séance". L’utilisateur pourra cliquer sur une offre pour en voir les détails (description complète, image illustrative, contact ou lien externe si pertinent). Aucune transaction réelle n’est effectuée via la plateforme dans un premier temps ; éventuellement un bouton "Plus d’infos" ou "Contacter" peut figurer, menant à un site externe ou ouvrant un email, simulant l’acte d’achat. L’important est de montrer que RoadBook peut centraliser ces offres.  
+---
 
-**Valeur pour le client :** La marketplace intègre au RoadBook une **dimension de service complémentaire**. Pour l’utilisateur, c’est un **gain de temps** et de praticité : au lieu de chercher éparpillé sur internet les outils et services dont il a besoin, il les trouve réunis dans son application d’apprentissage. Cela améliore l’expérience globale en accompagnant l’apprenti **au-delà de la formation** stricte : on lui propose des ressources pour continuer à progresser (formations) ou pour faciliter sa vie de jeune conducteur (assurance adaptée, équipement). Pour le porteur du projet, la marketplace ouvre des opportunités de **monétisation ou de partenariats** (avec des auto-écoles, assureurs, vendeurs d’accessoires). Même si dans le POC ce n’est qu’une vitrine, cela démontre le potentiel d’évolution commerciale du produit. En résumé, cette fonctionnalité **fidélise** l’utilisateur (qui revient pour consulter des offres) et ajoute de la valeur en positionnant RoadBook comme plateforme centralisée de l’écosystème de l’apprenti conducteur.  
+###  Accès à la Marketplace  
+- L’utilisateur doit pouvoir accéder à une **section dédiée** via le **menu principal** de l’application.  
 
-**Critères d’acceptation :**  
-- L’utilisateur peut accéder à la section "Marketplace" depuis le menu principal de l’application.  
-- Sur la page Marketplace, les offres sont présentées sous forme de liste ou de tuiles. Par défaut, on peut afficher plusieurs items (au moins 5 par le POC) couvrant différentes catégories (au moins un service et un accessoire pour illustration). Pour chaque item, on voit un titre, une image ou icône représentative, un bref descriptif ou un prix indicatif.  
-- En cliquant sur un item, l’utilisateur est dirigé vers une page de **détails de l’offre**. Sur cette page figure : le titre complet du produit/service, une image en plus grand format (si disponible), la description détaillée (par ex. caractéristiques, conditions de l’offre), et un appel à action (par ex. un bouton "Visiter le site du fournisseur" ou "Contacter par email").  
-- Aucune transaction en ligne n’est réalisée dans cette version : le bouton d’action se contente d’ouvrir un lien ou de mentionner comment obtenir le service (par exemple "Rendez-vous en agence X, lien : ..."). Critère : le texte du bouton doit être clair (pas "Acheter" puisque ce n’est pas effectif, mais plutôt "Découvrir" ou "Contacter").  
-- L’interface est réactive et accessible : si une offre n’a pas d’image, un visuel par défaut est affiché. S’il y a très peu d’éléments, le design reste correct (par ex. centre la liste).  
-- Si le backend alimente la liste dynamiquement : lorsqu’on ajoute un item en base, il apparaît bien côté front. (Pour le POC, on peut aussi avoir la liste figée en front sans backend complexe, mais il faut alors recréer l’app pour la changer).  
-- (Optionnel) Filtrage ou catégorisation : Si plusieurs catégories sont présentes, offrir un moyen de filtrer (par ex. un menu déroulant ou des onglets "Services" / "Accessoires"). Pour le POC, même une simple séparation visuelle par type dans la liste suffit. Critère : l’utilisateur comprend quelles offres sont de quel type.  
+###  Affichage des Offres  
+- Les services et accessoires sont affichés sous forme de **menu déroulant interactif**.  
+- Chaque offre listée est **cliquable** et mène à une page détaillée.
 
-**Tâches techniques :**  
-- **Modèle de données / Contenu :** Définir la structure des offres en marketplace. Ex : entité **Offer** avec champs : id, titre, description, catégorie (enum: Formation, Service, Accessoire...), prix (optionnel), image (URL ou chemin), lien_externe (URL si applicable), etc. Pour le POC, peupler manuellement 5-6 entrées d’exemple dans la base de données ou prévoir un seeding au démarrage.  
-- **Backend/API :** Créer un endpoint *GET /offers* qui renvoie la liste des offres disponibles (possiblement avec paramètre de filtre par catégorie). Créer un *GET /offers/{id}* pour obtenir le détail d’une offre en particulier. (Étant donné le faible volume, on pourrait se contenter de renvoyer tout et filtrer côté front, mais mieux vaut prévoir la structure REST).  
-- **Front-end (liste) :** Développer la page Marketplace listant les offres. Pour chaque offre, afficher une carte avec l’image (thumbnail), le titre, et peut-être le début de la description ou un sous-titre (par ex. le prix ou la catégorie).  
-- **Front-end (détail) :** Développer la page de détail d’une offre. Afficher les informations détaillées et un bouton d’action. Le bouton, selon les données de l’offre, peut soit ouvrir `lien_externe` dans un nouvel onglet (par ex. site du partenaire), soit lancer une action (par ex. pré-remplir un email de contact via mailto:). Pour le POC, on peut coder en dur l’action appropriée pour chaque offre (via les données fournies).  
-- **UI/UX :** S’assurer que la navigation entre la liste et le détail est intuitive (par ex. un bouton retour sur la page de détail pour revenir à la liste). Soigner la présentation pour qu’elle soit attrayante (images de bonne taille, textes lisibles).  
-- **(Optionnel) Admin CRUD :** Bien que pas nécessaire dans le POC, envisager la facilité d’ajouter/modifier les offres. Par exemple, un petit script de seed ou un accès dans la base. Pas besoin d’interface admin pour le POC, mais garder en tête pour la suite.  
-- **Tests :** Vérifier que chaque offre d’exemple s’affiche correctement et que les liens/boutons fonctionnent (par ex. ouvrent la page externe prévue). Tester également sur mobile que la grille ou liste est responsive.  
-- **Dépendances :** Si on utilise un stockage d’images, prévoir un dossier static ou un hébergement d’image (sinon, utiliser des URLs d’images en ligne pour l’exemple). Pas d’autres API externes nécessaires à part éventuellement intégrer un widget si on avait paiement (non fait ici).  
+###  Détails des Offres  
+Chaque offre sélectionnée affiche une page dédiée contenant :
+- Une **description détaillée**.  
+- Les **conditions associées** (prix indicatif, durée, spécificités).  
+- Un bouton permettant de **prendre un rendez-vous** en ligne.
 
-**Estimation :** Complexité **faible**. On affiche essentiellement du contenu statique ou semi-statique. Environ **2 à 3 jours de développement** suffisent : 1 jour pour backend (structures + endpoints simples), 1 à 2 jours pour le front (interfaces liste et détail, intégration design). C’est relativement simple comparé aux autres US, car pas de logique métier complexe ni d’interaction utilisateur poussée (pas de formulaires hormis navigation).
+###  Prise de Rendez-vous  
+- L’utilisateur peut cliquer sur un bouton **"Prendre RDV"**.  
+- Un **formulaire** permet de choisir une **date et heure**.  
+- Une **confirmation par email** est envoyée après validation du rendez-vous.  
+
+---
+
+##  3. Analyse des Besoins   
+
+###  **Expérience Utilisateur (UX)**
+- **Navigation simple et intuitive**.  
+- **Visibilité claire** des services et accessoires.  
+- **Suppression de toute friction** liée aux paiements.
+
+###  **Aspects Techniques**  
+- **Menu principal** : Accès direct à la marketplace.  
+- **Menu déroulant dynamique** : Pour afficher les différentes offres.  
+- **Pages d'offres détaillées** : Informations complètes sur chaque service ou accessoire.  
+- **Système de prise de rendez-vous** : Envoi de confirmation par email.  
+
+###  **Contraintes**  
+- **Aucun paiement en ligne**, uniquement une **prise de contact** avec validation par mail.  
+- **Mise à jour des offres** : Un back-office sera nécessaire pour ajouter ou modifier les services disponibles.
+
+---
+
+##  4. Critères d’Acceptation  
+
+*  **Accès à la marketplace** via le menu principal.    
+*   **Affichage des offres sous forme de liste déroulante**.   
+*   **Possibilité de cliquer sur une offre** pour voir les détails.   
+*   **Page détaillée** avec description et conditions du service.   
+*   **Bouton de prise de RDV** redirigeant vers un formulaire dédié.    
+*   **Validation du RDV par email**.    
 
 ---
 
