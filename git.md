@@ -25,6 +25,7 @@ Nous utilisons **Git Flow**, un modèle de gestion de branches bien adapté aux 
    ```bash
    git checkout develop
    git pull origin develop
+   create branch feature/nom-de-la-fonctionnalité
    git checkout -b feature/nom-de-la-fonctionnalité
    ```
 2. **Développement et commits**
