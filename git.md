@@ -33,6 +33,7 @@ Nous utilisons **Git Flow**, un modèle de gestion de branches bien adapté aux 
      ```bash
      git add .
      git commit -m "Ajout de la fonctionnalité X"
+     git push
      ```
 3. **Fusion avec `develop` une fois terminé**
    ```bash
