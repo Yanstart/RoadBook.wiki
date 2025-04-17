@@ -5,7 +5,7 @@ Jacobs Alexis | [pseudo] | [Lien US] | [Lien US]
 Yando Noël | [pseudo] | [Lien US] | [Lien US] 
 GAY Edward | [pseudo] | [Lien US] | [Lien US] 
 zanmo wilfried | zawil-10 | [Lien US] | [Lien US]  
-BONGARTZ Maxime | Maxion38 | [Lien US](https://github.com/Yanstart/RoadBook/issues/20) | [Lien US]  
+BONGARTZ Maxime | Maxion38 | [[Lien US]](https://github.com/Yanstart/RoadBook/issues/20) | [Lien US]  
 
 D'accord, je vais rédiger l'ensemble des User Stories (US) individuelles pour le projet RoadBook, en respectant les critères définis et en couvrant toutes les fonctionnalités nécessaires. Chaque US inclura une description détaillée, la valeur pour le client, les critères d'acceptation, ainsi que les tâches techniques requises pour l'implémentation.
 
