@@ -1,3 +1,12 @@
+Nom | Pseudo Github | US personnelle décrite | US personelle implémentée 
+--- | ------------- | ---------- | -------------- 
+Ozcelik Baris | [pseudo] | [Lien US] | [Lien US] 
+Jacobs Alexis | [pseudo] | [Lien US] | [Lien US] 
+Yando Noël | [pseudo] | [Lien US] | [Lien US] 
+GAY Edward | [pseudo] | [Lien US] | [Lien US] 
+zanmo wilfried | zawil-10 | [Lien US] | [Lien US]  
+BONGARTZ Maxime | Maxion38 | [Lien US] | [Lien US]  
+
 D'accord, je vais rédiger l'ensemble des User Stories (US) individuelles pour le projet RoadBook, en respectant les critères définis et en couvrant toutes les fonctionnalités nécessaires. Chaque US inclura une description détaillée, la valeur pour le client, les critères d'acceptation, ainsi que les tâches techniques requises pour l'implémentation.
 
 Je vais structurer la documentation de manière claire afin qu'elle puisse être utilisée directement par les étudiants et validée par un coach. Je te tiendrai informé dès que la page complète sera prête.
