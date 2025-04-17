@@ -1,7 +1,7 @@
-Nom | Pseudo Github | US personnelle décrite | US personnelle implémentée  
+Nom | Pseudo Github | desscription | US personnelle implémentée  
 --- | ------------- | ---------------------- | ---------------------------  
 Ozcelik Baris | [pseudo] | [Lien US] | [Lien US]  
-Jacobs Alexis | ajkll | [Voir l’issue sur GitHub](https://github.com/users/Yanstart/projects/1/views/2?pane=issue&itemId=97554275&issue=Yanstart%7CRoadBook%7C1) | [Voir l’issue sur GitHub](https://github.com/users/Yanstart/projects/1/views/2?pane=issue&itemId=97554275&issue=Yanstart%7CRoadBook%7C1)  
+Jacobs Alexis | ajkll | Géolocalisation & Enregistrement automatique | [Voir l’issue sur GitHub](https://github.com/users/Yanstart/projects/1/views/2?pane=issue&itemId=97554275&issue=Yanstart%7CRoadBook%7C1)  
 Yando Noël | [pseudo] | [Lien US] | [Lien US]  
 GAY Edward | [pseudo] | [Lien US] | [Lien US]  
 zanmo wilfried | zawil-10 | [Lien US] | [Lien US]  
