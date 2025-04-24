@@ -178,57 +178,67 @@ La liste suivante recense toutes les User Stories (US) individuelles identifiée
 
 ---
 
-## US06 - En tant qu’utilisateur, je souhaite consulter une marketplace de services et accessoires automobiles afin de trouver facilement ce dont j’ai besoin pour ma formation et mon véhicule.
+##  US06 : Description
+
+En tant qu'utilisateur, je veux pouvoir **acheter et vendre des articles** via une plateforme sécurisée dans l'application, avec gestion des annonces, des images et des transactions.
 
 ---
 
-###  Accès à la Marketplace  
-- L’utilisateur doit pouvoir accéder à une **section dédiée** via le **menu principal** de l’application.  
+##  User Stories
 
-###  Affichage des Offres  
-- Les services et accessoires sont affichés sous forme de **menu déroulant interactif**.  
-- Chaque offre listée est **cliquable** et mène à une page détaillée.
+###  US1 - Affichage des annonces
 
-###  Détails des Offres  
-Chaque offre sélectionnée affiche une page dédiée contenant :
-- Une **description détaillée**.  
-- Les **conditions associées** (prix indicatif, durée, spécificités).  
-- Un bouton permettant de **prendre un rendez-vous** en ligne.
+**En tant que** utilisateur  
+**Je veux** voir une liste d'articles disponibles  
+**Afin de** découvrir ce qui est en vente
 
-###  Prise de Rendez-vous  
-- L’utilisateur peut cliquer sur un bouton **"Prendre RDV"**.  
-- Un **formulaire** permet de choisir une **date et heure**.  
-- Une **confirmation par email** est envoyée après validation du rendez-vous.  
+#### Critères d'acceptation :
+- Grille responsive (2 colonnes)
+- Affichage de l'image, titre, prix et vendeur
+- Pull-to-refresh
+- Message si liste vide
+- Adapté au thème light/dark
 
 ---
 
-##  3. Analyse des Besoins   
+### US2 - Publication d'annonce
 
-###  **Expérience Utilisateur (UX)**
-- **Navigation simple et intuitive**.  
-- **Visibilité claire** des services et accessoires.  
-- **Suppression de toute friction** liée aux paiements.
+**En tant que** vendeur  
+**Je veux** publier une annonce avec photo  
+**Afin de** vendre mes articles
 
-###  **Aspects Techniques**  
-- **Menu principal** : Accès direct à la marketplace.  
-- **Menu déroulant dynamique** : Pour afficher les différentes offres.  
-- **Pages d'offres détaillées** : Informations complètes sur chaque service ou accessoire.  
-- **Système de prise de rendez-vous** : Envoi de confirmation par email.  
-
-###  **Contraintes**  
-- **Aucun paiement en ligne**, uniquement une **prise de contact** avec validation par mail.  
-- **Mise à jour des offres** : Un back-office sera nécessaire pour ajouter ou modifier les services disponibles.
+#### Critères d'acceptation :
+- Formulaire avec : titre, description, prix
+- Upload d'image depuis la galerie
+- Prévisualisation de l'image sélectionnée
+- Validation des champs obligatoires
+- Feedback visuel après publication
 
 ---
 
-##  4. Critères d’Acceptation  
+### US3 - Gestion des permissions
 
-*  **Accès à la marketplace** via le menu principal.    
-*   **Affichage des offres sous forme de liste déroulante**.   
-*   **Possibilité de cliquer sur une offre** pour voir les détails.   
-*   **Page détaillée** avec description et conditions du service.   
-*   **Bouton de prise de RDV** redirigeant vers un formulaire dédié.    
-*   **Validation du RDV par email**.    
+**En tant que** utilisateur  
+**Je veux** être informé si l'accès à la galerie est refusé  
+**Afin de** corriger le problème
+
+#### Critères d'acceptation :
+- Demande de permission au premier usage
+- Toast d'erreur si refusé
+- Lien vers paramètres si permission refusée
+
+---
+
+###  US4 - Historique des transactions
+
+**En tant que** utilisateur  
+**Je veux** voir mes achats/ventes passés  
+**Afin de** suivre mon activité
+
+####  Critères d'acceptation :
+- Onglet "Historique" séparé
+- Statut des transactions (complété/annulé)
+- Filtrage par date/type
 
 ---
 
