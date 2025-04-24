@@ -3,7 +3,7 @@ Nom | Pseudo Github | desscription | US personnelle implémentée
 Ozcelik Baris | [pseudo] | [Lien US] | [Lien US]  
 Jacobs Alexis | ajkll | Géolocalisation & Enregistrement automatique | [Voir l’issue sur GitHub](https://github.com/users/Yanstart/projects/1/views/2?pane=issue&itemId=97554275&issue=Yanstart%7CRoadBook%7C1)  
 Yando Noël | [pseudo] | [Lien US] | [Lien US]  
-GAY Edward | [pseudo] | [Lien US] | [Lien US]  
+GAY Edward | maxeouw |  | [Lien US]  
 zanmo wilfried | zawil-10 | [Lien US] | [Lien US]  
 BONGARTZ Maxime | Maxion38 | Page qui affiche tous les trajets parcourus | [Lien US](https://github.com/Yanstart/RoadBook/issues/20)  
 
