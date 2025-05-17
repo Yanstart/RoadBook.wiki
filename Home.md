@@ -6,7 +6,7 @@ Nom | Pseudo Github | US personnelle décrite | US personelle implémentée
 --- | ------------- | ---------- | -------------- 
 Ozcelik Baris | [pseudo] | [Lien US] | [Lien US] 
 Jacobs Alexis | [pseudo] | [Lien US] | [Lien US] 
-Yando Noël | [pseudo] | [Lien US] | [Lien US] 
+Yando Noël | yanstart | [Lien US] | [Gestion des données utilisateur(inscription,connexion et administration du profile)](https://github.com/users/Yanstart/projects/1/views/1?pane=issue&itemId=105550752&issue=Yanstart%7CRoadBook%7C39) 
 GAY Edward | [pseudo] | [Lien US] | [Lien US] 
 zanmo wilfried | zawil-10 | [Lien US] | [Lien US]  
 BONGARTZ Maxime | Maxion38 | [Lien US] | [Lien US]   
@@ -16,10 +16,7 @@ BONGARTZ Maxime | Maxion38 | [Lien US] | [Lien US]
 
 ## Table des matières (lien à mettre à jour)
 [Lien vers le cahier de charge](https://docs.google.com/document/d/16odLgtYcOYt3v4H4w08T9CXnoeRtIXWL/edit?usp=sharing&ouid=114329953205856114856&rtpof=true&sd=true)
-1. [Sujet et Groupe](docs/sujet-et-groupe.md)
-2. [Analyse des besoins](docs/analyse-besoins/README.md)
-   - [Description du client](docs/analyse-besoins/description-client.md)
-   - [Description du projet](docs/analyse-besoins/description-projet.md)
+
 3. [Backlog et User Stories](docs/backlog-user-stories/README.md)
    - [Backlog (Utilisateurs, Epics, US)](docs/backlog-user-stories/backlog.md)
    - [Choix technologiques et justifications](docs/backlog-user-stories/choix-technologiques.md)
