@@ -132,13 +132,13 @@ Supabase offre une valeur ajoutée significative pour notre POC:
 Cette approche à trois niveaux (système de base de données + ORM + service d'hébergement) permet de mieux comprendre les avantages spécifiques de chaque composant de notre stack de données.
 
 
-## 3. Frontend
+## 4. Frontend
 
 ### Technologie choisie: React avec TypeScript
 
 Pour le frontend de RoadBook , nous avons choisi **React** couplé à **TypeScript**, accompagné de la bibliothèque UI **Material-UI** pour le design system.
 
-### 3.1 Justification du choix
+### 4.1 Justification du choix
 
 Notre décision s'appuie sur une analyse comparative des frameworks frontend modernes:
 
@@ -180,9 +180,9 @@ Notre décision s'appuie sur une analyse comparative des frameworks frontend mod
 
 La State of JS 2023 [16] confirme que React reste le framework JavaScript le plus utilisé et apprécié (plus de 70% de satisfaction). De plus, l'étude de ThoughtWorks [17] souligne que React+TypeScript offre le meilleur compromis entre productivité des développeurs et qualité du code pour les applications web modernes.
 
-## 4. Autres choix technologiques
+## 5. Autres choix technologiques
 
-### 4.1 Système d'authentification: Auth0
+### 5.1 Système d'authentification: Auth0
 
 Pour gérer l'authentification des utilisateurs, nous avons choisi **Auth0**, une plateforme d'authentification en tant que service (IDaaS).
 
@@ -200,7 +200,7 @@ Pour gérer l'authentification des utilisateurs, nous avons choisi **Auth0**, un
 
 Auth0 nous permet de gérer rapidement l'authentification multi-profils (apprentis, guides, moniteurs) avec des niveaux d'autorisation différents, sans consacrer un temps précieux à développer une solution maison dans le cadre contraint du POC. La plateforme offre également une intégration facile avec notre stack Node.js/React [18].
 
-### 4.2 Hébergement et déploiement: Google Cloud Platform (GCP) avec Docker
+### 5.2 Hébergement et déploiement: Google Cloud Platform (GCP) avec Docker
 
 Pour l'infrastructure cloud et la stratégie de déploiement, nous avons opté pour **Google Cloud Platform** avec conteneurisation **Docker**.
 
@@ -217,7 +217,7 @@ La combinaison GCP+Docker nous offre un bon compromis entre simplicité de dépl
 3. Offre de bonnes performances pour les services géolocalisés grâce au réseau global de GCP
 4. Fournit une option économique avec un tier gratuit généreux [20]
 
-### 4.3 API de cartographie: Mapbox
+### 5.3 API de cartographie: Mapbox
 
 Pour les fonctionnalités de géolocalisation et cartographie, nous avons sélectionné **Mapbox**.
 
