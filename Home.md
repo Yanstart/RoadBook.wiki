@@ -19,7 +19,6 @@ BONGARTZ Maxime | Maxion38 | [Lien US] | [Lien US]
 ## 📌 Notes sur la gestion du projet
 
 - **Gestionnaire de tâches :** Utilisation d’un **Kanban** ([GitHub Projects](https://github.com/users/Yanstart/projects/1))
-- **Format des User Stories :**  
 
 
 ---
@@ -32,10 +31,10 @@ Elle vise à faciliter l’apprentissage de la conduite en centralisant **les se
 📌 **Client :** YanDrive Technologies (Noël Junior Yando) qui est une entreprise fictive, imaginer pour jouer le rôle de client.  
 🎯 **Cible :** Apprentis conducteurs, moniteurs d’auto-école et guides accompagnateurs, et camarade interrogé par les membres du groupes avec leur casquette de clients.
 
-![Maquette](https://www.figma.com/design/8y0LndZv5cMLilWEWpsTZp/RoadBook?node-id=3-10&p=f&t=ZL0qCmIh74Y1AOQO-0)  
+[Cahier de charge](https://ephec.sharepoint.com/:w:/s/DevIII-Etudiants2025-L04-Roadmap/EU3sxueBJRpPpt0I-5CeARUBeigIFm5X4bHP6vjdxYHJbw?e=RqE0Dn)
 
+[Maquette de l'app](https://www.figma.com/design/8y0LndZv5cMLilWEWpsTZp/RoadBook?node-id=3-10&p=f&t=ZL0qCmIh74Y1AOQO-0)  
 
----
 
 ## Technologies choisies
 
