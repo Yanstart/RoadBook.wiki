@@ -4,17 +4,17 @@
 
 📚 Table des matières
 
-[Introduction](https://github.com/Yanstart/RoadBook/wiki/_new#introduction)
+[Introduction](https://github.com/Yanstart/RoadBook/wiki/Introduction)
 
-[Authentification](https://github.com/Yanstart/RoadBook/wiki/_new#authentification)
+[Authentification](https://github.com/Yanstart/RoadBook/wiki/authentification)
 
-[Utilisateurs](https://github.com/Yanstart/RoadBook/wiki/_new#utilisateurs)
+[Utilisateurs](https://github.com/Yanstart/RoadBook/wiki/utilisateurs)
 
-[Roadbooks](https://github.com/Yanstart/RoadBook/wiki/_new#roadbooks)
+[Roadbooks](https://github.com/Yanstart/RoadBook/wiki/roadbooks)
 
-[Sessions](https://github.com/Yanstart/RoadBook/wiki/_new#sessions)
+[Sessions](https://github.com/Yanstart/RoadBook/wiki/sessions)
 
-[Compétences](https://github.com/Yanstart/RoadBook/wiki/_new#comp%C3%A9tences)
+[Compétences](https://github.com/Yanstart/RoadBook/wiki/comp%C3%A9tences)
 
 [Badges](https://github.com/Yanstart/RoadBook/wiki/_new#badges)
 
