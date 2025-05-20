@@ -16,16 +16,16 @@
 
 [Compétences](https://github.com/Yanstart/RoadBook/wiki/comp%C3%A9tences)
 
-[Badges](https://github.com/Yanstart/RoadBook/wiki/_new#badges)
+[Badges](https://github.com/Yanstart/RoadBook/wiki/Badges)
 
-[Communauté](https://github.com/Yanstart/RoadBook/wiki/_new#communaut%C3%A9)
+[Communauté](https://github.com/Yanstart/RoadBook/wiki/communaut%C3%A9)
 
-[Notifications](https://github.com/Yanstart/RoadBook/wiki/_new#notifications)
+[Notifications](https://github.com/Yanstart/RoadBook/wiki/notifications)
 
-[Marketplace](https://github.com/Yanstart/RoadBook/wiki/_new#marketplace)
+[Marketplace](https://github.com/Yanstart/RoadBook/wiki/marketplace)
 
-[Tableau de bord](https://github.com/Yanstart/RoadBook/wiki/_new#tableau-de-bord)
+[Tableau de bord](https://github.com/Yanstart/RoadBook/wiki/tableau-de-bord)
 
-[Points d'accès racine](https://github.com/Yanstart/RoadBook/wiki/_new#points-dacc%C3%A8s-racine)
+[Points d'accès racine](https://github.com/Yanstart/RoadBook/wiki/points-dacc%C3%A8s-racine)
 
-[Bonnes pratiques](https://github.com/Yanstart/RoadBook/wiki/_new#bonnes-pratiques)
+[Bonnes pratiques](https://github.com/Yanstart/RoadBook/wiki/bonnes-pratiques)
