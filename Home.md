@@ -1,14 +1,14 @@
 # Roadbook
 
 ## Membres du groupe
-Nom | Pseudo Github |
---- | ------------- | 
-Ozcelik Baris | baris-ux |
-Jacobs Alexis | ajkll | 
-Yando Noël | yanstart |
-GAY Edward | maxeouw | 
-zanmo wilfried | zawil-10 | 
-BONGARTZ Maxime | Maxion38 | 
+Nom | Pseudo Github 
+--- | -------------  
+Ozcelik Baris | baris-ux
+Jacobs Alexis | ajkll 
+Yando Noël | yanstart
+GAY Edward | maxeouw 
+zanmo wilfried | zawil-10 
+BONGARTZ Maxime | Maxion38 
 [Tableau US perso déplacé ici](https://github.com/Yanstart/RoadBook/wiki/Us-personelles) 
 
 
