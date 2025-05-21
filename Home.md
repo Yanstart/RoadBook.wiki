@@ -4,12 +4,7 @@
 
 Nom | Pseudo Github | US personnelle décrite | US personelle implémentée 
 --- | ------------- | ---------- | -------------- 
-Ozcelik Baris | [pseudo] | [Lien US] | [Lien US] 
-Jacobs Alexis | [pseudo] | [Lien US] | [Lien US] 
-Yando Noël | yanstart | [Lien US] | [Gestion des données utilisateur(inscription,connexion et administration du profile)](https://github.com/users/Yanstart/projects/1/views/1?pane=issue&itemId=105550752&issue=Yanstart%7CRoadBook%7C39) 
-GAY Edward | [pseudo] | [Lien US] | [Lien US] 
-zanmo wilfried | zawil-10 | [Lien US] | [Lien US]  
-BONGARTZ Maxime | Maxion38 | [Lien US] | [Lien US]   
+[Tableau US perso déplacé ici](https://github.com/Yanstart/RoadBook/wiki/Us-personelles) 
 
 
 # Wiki du Projet RoadBook
