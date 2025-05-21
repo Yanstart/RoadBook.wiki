@@ -1,8 +1,8 @@
 # Roadbook
 
 ## Membres du groupe
-Nom | Pseudo Github | desscription | US personnelle implémentée  
---- | ------------- | ---------------------- | ---------------------------  
+Nom | Pseudo Github |
+--- | ------------- | 
 Ozcelik Baris | baris-ux |
 Jacobs Alexis | ajkll | 
 Yando Noël | yanstart |
