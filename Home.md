@@ -2,8 +2,6 @@
 
 ## Membres du groupe
 
-Nom | Pseudo Github | US personnelle décrite | US personelle implémentée 
---- | ------------- | ---------- | -------------- 
 [Tableau US perso déplacé ici](https://github.com/Yanstart/RoadBook/wiki/Us-personelles) 
 
 
