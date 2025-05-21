@@ -1,4 +1,4 @@
-Nom | Pseudo Github | desscription | US personnelle implémentée  
+Nom | Pseudo Github | description | US personnelle implémentée  
 --- | ------------- | ---------------------- | ---------------------------  
 Ozcelik Baris | baris-ux | [création d'un onglet communauté et chat] | [[Lien US](https://github.com/Yanstart/RoadBook/issues/37)]  
 Jacobs Alexis | ajkll | Géolocalisation & Enregistrement automatique | [Voir l’issue sur GitHub](https://github.com/users/Yanstart/projects/1/views/2?pane=issue&itemId=97554275&issue=Yanstart%7CRoadBook%7C1)  
