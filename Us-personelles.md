@@ -4,7 +4,7 @@ Ozcelik Baris | baris-ux | [création d'un onglet communauté et chat] | [[Lien 
 Jacobs Alexis | ajkll | Géolocalisation & Enregistrement automatique | [Voir l’issue sur GitHub](https://github.com/users/Yanstart/projects/1/views/2?pane=issue&itemId=97554275&issue=Yanstart%7CRoadBook%7C1)  
 Yando Noël | yanstart | [Lien US] | [Gestion des données utilisateur(inscription,connexion et administration du profile)](https://github.com/users/Yanstart/projects/1/views/1?pane=issue&itemId=105550752&issue=Yanstart%7CRoadBook%7C39) 
 GAY Edward | maxeouw | Système de rappel automatique, Gestion des préférences utilisateurs. |   
-zanmo wilfried | zawil-10 | [Lien US] | [Lien US]  
+zanmo wilfried | zawil-10 | [Lien US] | 
 BONGARTZ Maxime | Maxion38 | Page qui affiche tous les trajets parcourus | [Lien US](https://github.com/Yanstart/RoadBook/issues/20)  
 
 
