@@ -115,7 +115,7 @@ Voici après avoir lancé les tests avec jtest, les résultats pour mon fichier.
 
 | File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
 |------------|---------|----------|---------|---------|-------------------|
-| stats.tsx  | 86.2    | 60       | 87.5    | 84.61   | 21-24             |
+| stats.tsx  | 100     | 100      | 100     | 100     |                   |
 
 - % Stmts : représente le % d'instructions qui ont été testées.
 - % Branch : Pourcentage des branches conditionnelles (if/else, switch, opérateurs ternaires, etc.) qui ont été testées.
