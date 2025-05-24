@@ -117,6 +117,9 @@ Voici après avoir lancé les tests avec jtest, les résultats pour mon fichier.
 |------------|---------|----------|---------|---------|-------------------|
 | stats.tsx  | 100     | 100      | 100     | 100     |                   |
 
+<br>![image](https://github.com/user-attachments/assets/a215ccbb-0d26-4731-8559-039620c72905)
+
+
 - % Stmts : représente le % d'instructions qui ont été testées.
 - % Branch : Pourcentage des branches conditionnelles (if/else, switch, opérateurs ternaires, etc.) qui ont été testées.
 - % Funcs : Pourcentage des fonctions définies dans le fichier qui ont été appelées/exécutées pendant les tests. 87.5% ici indique que presque 9 fonctions sur 10 ont été testées.
