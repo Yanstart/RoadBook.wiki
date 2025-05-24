@@ -96,15 +96,17 @@ __tests__\uniTest\roadsStats.test.js
     Cas limites
       ✓ devrait gérer des valeurs négatives
 ```
+---
 code coverage :
 
 | File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
 |------------|---------|----------|---------|---------|-------------------|
 | stats.tsx  | 86.2    | 60       | 87.5    | 84.61   | 21-24             |
 
-
-
 - ce que j'en tire :
+
+balabla
+---
 
 ### Tableau input/résultat attendu
 - tableau : 
