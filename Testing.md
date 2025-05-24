@@ -122,8 +122,9 @@ Voici après avoir lancé les tests avec jtest, les résultats pour mon fichier.
 
 - % Stmts : représente le % d'instructions qui ont été testées.
 - % Branch : Pourcentage des branches conditionnelles (if/else, switch, opérateurs ternaires, etc.) qui ont été testées.
-- % Funcs : Pourcentage des fonctions définies dans le fichier qui ont été appelées/exécutées pendant les tests. 87.5% ici indique que presque 9 fonctions sur 10 ont été testées.
-- % Lines : Pourcentage des lignes de code qui ont été exécutées au moins une fois pendant les tests. Ici 84.61% des lignes ont été parcourues. Uncovered Line nous montre que les lignes 21 et 24 n'ont pas du tout été testées.
+- % Funcs : Pourcentage des fonctions définies dans le fichier qui ont été appelées/exécutées pendant les tests. 
+- % Lines : Pourcentage des lignes de code qui ont été exécutées au moins une fois pendant les tests. 
+- Conclusion : 
 
 
 balabla
