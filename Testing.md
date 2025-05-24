@@ -61,6 +61,17 @@ _[Lien vers le code de test produit par l'étudiant]_
 
 _[Nombre de tests réalisés, avec des Tableaux de valeurs input/output utilisés pour comprendre la philosophie des tests]_
 
+## Maxime Bongartz
+### Bilan des tests
+- rapport de testing :
+- code coverage :
+- ce que j'en tire :
+
+### Tableau input/résultat attendu
+- tableau : 
+- explication du code
+
+
 ## 4.2 Etudiant 2
 
 ## 4.3 Etudiant 3
