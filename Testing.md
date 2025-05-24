@@ -97,7 +97,7 @@ __tests__\uniTest\roadsStats.test.js
       ✓ devrait gérer des valeurs négatives
 ```
 ---
-code coverage :
+- **Code coverage**
 
 | File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
 |------------|---------|----------|---------|---------|-------------------|
