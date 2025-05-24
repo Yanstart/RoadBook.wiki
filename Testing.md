@@ -90,11 +90,24 @@ __tests__\uniTest\roadsStats.test.js
       ✓ devrait appeler usePathname pour connaître la route actuelle
       ✓ devrait appeler useRoads pour récupérer les données
   MyRoutes
-    Rendu du composant ProgressBar
-      ✓ devrait passer les bonnes props au ProgressBar
-  MyRoutes
-    Cas limites
-      ✓ devrait gérer des valeurs négatives
+    Gestion du swipe
+      ✓ devrait naviguer vers /my-roads en swipe gauche depuis /stats
+      ✓ devrait naviguer vers /stats en swipe droite depuis /my-roads
+      ✓ ne devrait pas naviguer si le swipe est trop faible
+__tests__\uniTest\weatherService.test.ts
+  Weather Service - Unit Tests
+    Error Handling
+      ✓ should log error when cleanCache fails
+      ✓ should log error when findInCache fails
+      ✓ should log error when addToCache fails
+  Weather Service - Unit Tests
+    Cache Management
+      ✓ should clean cache by removing expired items
+      ✓ should log error when a cache key references a non-existent item
+      ✓ should log error when cache key references missing item in findInCache
+      ✓ should find valid cache item matching criteria
+      ✓ should not find cache item when distance is too far
+      ✓ should add new item to cache and update keys
 ```
 ---
 - **Code coverage**
