@@ -64,6 +64,37 @@ _[Nombre de tests réalisés, avec des Tableaux de valeurs input/output utilisé
 ## Maxime Bongartz
 ### Bilan des tests
 - rapport de testing :
+"""
+__tests__\uniTest\roadsStats.test.js
+  MyRoutes
+    Rendu initial
+      ✓ devrait rendre le composant correctement avec des données vides
+      ✓ devrait rendre correctement avec des données undefined
+      ✓ devrait rendre correctement avec des données null
+  MyRoutes
+    Calcul des statistiques
+      ✓ devrait calculer correctement les totaux avec des données valides
+      ✓ devrait gérer les valeurs manquantes dans les données
+      ✓ devrait calculer correctement avec des objets vides
+  MyRoutes
+    Formatage de la durée
+      ✓ devrait formater correctement les durées en minutes seulement
+      ✓ devrait formater correctement les heures exactes
+      ✓ devrait formater correctement les heures avec minutes
+      ✓ devrait gérer la durée zéro
+  MyRoutes
+    Intégration des hooks
+      ✓ devrait appeler useTheme pour récupérer les couleurs
+      ✓ devrait appeler useRouter pour la navigation
+      ✓ devrait appeler usePathname pour connaître la route actuelle
+      ✓ devrait appeler useRoads pour récupérer les données
+  MyRoutes
+    Rendu du composant ProgressBar
+      ✓ devrait passer les bonnes props au ProgressBar
+  MyRoutes
+    Cas limites
+      ✓ devrait gérer des valeurs négatives
+"""
 - code coverage :
 - ce que j'en tire :
 
