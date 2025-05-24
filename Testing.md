@@ -62,7 +62,7 @@ _[Lien vers le code de test produit par l'étudiant]_
 _[Nombre de tests réalisés, avec des Tableaux de valeurs input/output utilisés pour comprendre la philosophie des tests]_
 
 ## Maxime Bongartz
-J'ai réalisé une batterie de tests unitaires [`__tests__/uniTest/roadsStats.test.js`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/__tests__/uniTest/roadsStats.test.js) qui couvrent le fichier [app/(tabs)/my-routes/stats.tsx](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx) 
+J'ai réalisé une batterie de tests unitaires [`__tests__/uniTest/roadsStats.test.js`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/__tests__/uniTest/roadsStats.test.js) qui couvrent le fichier [`app/(tabs)/my-routes/stats.tsx`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx) 
 ### Bilan des tests
 - rapport de testing :
 ```
