@@ -62,7 +62,34 @@ _[Lien vers le code de test produit par l'étudiant]_
 _[Nombre de tests réalisés, avec des Tableaux de valeurs input/output utilisés pour comprendre la philosophie des tests]_
 
 ## Maxime Bongartz
-J'ai réalisé une batterie de tests unitaires [`__tests__/uniTest/roadsStats.test.js`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/__tests__/uniTest/roadsStats.test.js) qui couvrent le fichier [`app/(tabs)/my-routes/stats.tsx`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx). Voici un tableau qui couvre tous les cas que j'ai trouver : 
+J'ai réalisé une batterie de tests unitaires [`__tests__/uniTest/roadsStats.test.js`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/__tests__/uniTest/roadsStats.test.js) qui couvrent le fichier [`app/(tabs)/my-routes/stats.tsx`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx). Voici un tableau qui couvre tous les cas que j'ai trouvé :
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Catégorie | Description | Input (mockRoads et autres mocks) | Résultat attendu
+-- | -- | -- | --
+Rendu initial | Données vides | { roads: [] } | 0 min, 0 km, progress-bar visible, textes “Heures totales” et “Distance totale” visibles.
+  | Données undefined | { roads: undefined } | 0 min, 0 km visibles.
+  | Données null | { roads: null } | 0 min, 0 km visibles.
+Calcul des statistiques | Données valides | [{ duration: 30, distance: 10 }, { duration: 45, distance: 15 }, { duration: 90, distance: 25 }] | Durée totale : 2h 45min (165 min), Distance : 50 km, progress-bar avec Progression: 50km.
+  | Données avec valeurs manquantes | [{ duration: 30, distance: 10 }, { duration: null, distance: undefined }, { distance: 15 }, { duration: 45 }] | Durée totale : 1h 15min (30 + 45), Distance : 25 km (10 + 15).
+  | Objets vides | [{}, {}, {}] | 0 min, 0 km.
+Formatage de la durée | Minutes seulement | [{ duration: 45, distance: 10 }] | 45 min.
+  | Heures exactes | [{ duration: 120, distance: 10 }] | 2h.
+  | Heures + minutes | [{ duration: 150, distance: 10 }] | 2h 30min.
+  | Durée zéro | [{ duration: 0, distance: 10 }] | 0 min.
+Intégration des hooks | useTheme appelé | { roads: [] } | Vérifie que useTheme a été appelé.
+  | useRouter appelé | { roads: [] } | Vérifie que useRouter a été appelé.
+  | usePathname appelé | { roads: [] } | Vérifie que usePathname a été appelé.
+  | useRoads appelé | { roads: [] } | Vérifie que useRoads a été appelé.
+Gestion du swipe | Swipe gauche depuis /stats | Route actuelle : /my-routes/stats, translationX: -60 | Navigation vers /my-roads.
+  | Swipe droite depuis /my-roads | Route actuelle : /my-routes/my-roads, translationX: 60 | Navigation vers /stats.
+  | Swipe trop faible | Route actuelle : /my-routes/stats, translationX: 30 | Aucune navigation (push non appelé).
+
+</body></html><!--EndFragment-->
+</body>
+</html>
+ 
 ### Bilan des tests
 - rapport de testing :
 ```
