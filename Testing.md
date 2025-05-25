@@ -76,10 +76,10 @@ Formatage de la durée | Minutes seulement | [{ duration: 45, distance: 10 }] | 
   | Heures exactes | [{ duration: 120, distance: 10 }] | 2h.
   | Heures + minutes | [{ duration: 150, distance: 10 }] | 2h 30min.
   | Durée zéro | [{ duration: 0, distance: 10 }] | 0 min.
-Intégration des hooks | useTheme appelé | { roads: [] } | Vérifie que useTheme a été appelé.
-  | useRouter appelé | { roads: [] } | Vérifie que useRouter a été appelé.
-  | usePathname appelé | { roads: [] } | Vérifie que usePathname a été appelé.
-  | useRoads appelé | { roads: [] } | Vérifie que useRoads a été appelé.
+Intégration des hooks | useTheme appelé | { roads: [] } | useTheme a été appelé.
+  | useRouter appelé | { roads: [] } | useRouter a été appelé.
+  | usePathname appelé | { roads: [] } | usePathname a été appelé.
+  | useRoads appelé | { roads: [] } | useRoads a été appelé.
 Gestion du swipe | Swipe gauche depuis /stats | Route actuelle : /my-routes/stats, translationX: -60 | Navigation vers /my-roads.
   | Swipe droite depuis /my-roads | Route actuelle : /my-routes/my-roads, translationX: 60 | Navigation vers /stats.
   | Swipe trop faible | Route actuelle : /my-routes/stats, translationX: 30 | Aucune navigation (push non appelé).
