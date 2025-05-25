@@ -61,8 +61,9 @@ _[Lien vers le code de test produit par l'étudiant]_
 
 _[Nombre de tests réalisés, avec des Tableaux de valeurs input/output utilisés pour comprendre la philosophie des tests]_
 
+---
 ## Maxime Bongartz
-Je vais réaliser une batterie de tests unitaires pour tester ma page [`app/(tabs)/my-routes/stats.tsx`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx). Pour faire ça, j'ai d'abord répertorié tous les cas d'utilisations dans un tableau avec le cas et sont résultat attendu. 
+Je vais réaliser une batterie de tests unitaires pour tester ma page [`app/(tabs)/my-routes/stats.tsx`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx). Pour cela, j'ai d'abord répertorié tous les cas d'utilisation dans un tableau avec le cas et son résultat attendu.
 
 ### Tableau useCase :
 
@@ -87,10 +88,10 @@ Gestion du swipe | Swipe gauche depuis /stats | Route actuelle : /my-routes/stat
   | Swipe trop faible | Route actuelle : /my-routes/stats, translationX: 30 | Aucune navigation (push non appelé).
 
 ### Implémentation 
-Ensuite j'ai implémenté les tests sous forme de tests unitaires, voici le liens dans le code vers ces tests : [`__tests__/uniTest/roadsStats.test.js`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/__tests__/uniTest/roadsStats.test.js) 
- 
+Ensuite, j'ai implémenté les tests sous forme de tests unitaires. Voici le lien direct vers ces tests : [`__tests__/uniTest/roadsStats.test.js`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/__tests__/uniTest/roadsStats.test.js).
+
 ### Bilan des tests
-Ensuite j'ai lancé les tests et voici les résultats :
+Ensuite, j'ai lancé les tests et voici les résultats :
 ```
 __tests__\uniTest\roadsStats.test.js
   MyRoutes
@@ -149,14 +150,9 @@ __tests__\uniTest\weatherService.test.ts
 - % Lines : représente le % de lignes de code qui ont été exécutées au moins une fois pendant les tests
 
 ### Conclusion
-On peut voir que le fichier stats.tsx à été testé à 100% autant au niveau des instructions, des branches conditionnelles, des fonctions testées et de la proportion des lignes testées. On peut voir qu'aucunes lignes n'ont pas été testées dans la section `Uncovered Line #s`
 
+On peut voir que le fichier `stats.tsx` a été testé à 100 %, autant au niveau des instructions, des branches conditionnelles, des fonctions testées que de la proportion des lignes testées. Dans la section `Uncovered Line #s` on peut voir qu'aucune ligne n’a été oubliée.
 ---
-
-### Tableau input/résultat attendu
-- tableau : 
-- explication du code
-
 
 ## 4.2 Etudiant 2
 
