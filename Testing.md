@@ -120,14 +120,13 @@ Voici après avoir lancé les tests avec jtest, les résultats pour mon fichier.
 <br>![image](https://github.com/user-attachments/assets/a215ccbb-0d26-4731-8559-039620c72905)
 
 
-- % Stmts : représente le % d'instructions qui ont été testées.
-- % Branch : Pourcentage des branches conditionnelles (if/else, switch, opérateurs ternaires, etc.) qui ont été testées.
-- % Funcs : Pourcentage des fonctions définies dans le fichier qui ont été appelées/exécutées pendant les tests. 
-- % Lines : Pourcentage des lignes de code qui ont été exécutées au moins une fois pendant les tests. 
-- Conclusion : 
+- % Stmts : représente le % d'instructions qui ont été testées
+- % Branch : représente le % de branches conditionnelles (if/else, switch, opérateurs ternaires, etc.) qui ont été testées
+- % Funcs : représente le % de fonctions définies dans le fichier qui ont été appelées/exécutées pendant les tests
+- % Lines : représente le % de lignes de code qui ont été exécutées au moins une fois pendant les tests
 
+- Conclusion : On peut voir que le fichier stats.tsx à été testé à 100% autant au niveau des instructions, des branches conditionnelles, des fonctions testées et de la proportion des lignes testées. On peut voir qu'aucunes lignes n'ont pas été testées dans la section `Uncovered Line #s`
 
-balabla
 ---
 
 ### Tableau input/résultat attendu
