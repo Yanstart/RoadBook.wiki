@@ -61,7 +61,7 @@ _[Lien vers le code de test produit par l'étudiant]_
 
 _[Nombre de tests réalisés, avec des Tableaux de valeurs input/output utilisés pour comprendre la philosophie des tests]_
 
----
+
 ## Maxime Bongartz
 Je vais réaliser une batterie de tests unitaires pour tester ma page [`app/(tabs)/my-routes/stats.tsx`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx). Pour cela, j'ai d'abord répertorié tous les cas d'utilisation dans un tableau avec le cas et son résultat attendu.
 
@@ -150,9 +150,8 @@ __tests__\uniTest\weatherService.test.ts
 - % Lines : représente le % de lignes de code qui ont été exécutées au moins une fois pendant les tests
 
 ### Conclusion
-
 On peut voir que le fichier `stats.tsx` a été testé à 100 %, autant au niveau des instructions, des branches conditionnelles, des fonctions testées que de la proportion des lignes testées. Dans la section `Uncovered Line #s` on peut voir qu'aucune ligne n’a été oubliée.
----
+
 
 ## 4.2 Etudiant 2
 
