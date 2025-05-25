@@ -138,11 +138,11 @@ __tests__\uniTest\weatherService.test.ts
 ```
 - Le code coverage pour mon fichier :
 
+<br>![image](https://github.com/user-attachments/assets/a215ccbb-0d26-4731-8559-039620c72905)
+
 | File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
 |------------|---------|----------|---------|---------|-------------------|
 | stats.tsx  | 100     | 100      | 100     | 100     |                   |
-
-<br>![image](https://github.com/user-attachments/assets/a215ccbb-0d26-4731-8559-039620c72905)
 
 - % Stmts : représente le % d'instructions qui ont été testées
 - % Branch : représente le % de branches conditionnelles (if/else, switch, opérateurs ternaires, etc.) qui ont été testées
