@@ -62,7 +62,7 @@ _[Lien vers le code de test produit par l'étudiant]_
 _[Nombre de tests réalisés, avec des Tableaux de valeurs input/output utilisés pour comprendre la philosophie des tests]_
 
 ## Maxime Bongartz
-Je vais réaliser une batterie de tests unitaires pour tester ma page [`__tests__/uniTest/roadsStats.test.js`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/__tests__/uniTest/roadsStats.test.js). Pour faire ça, j'ai d'abord répertorié tous les cas d'utilisations dans un tableau avec le cas et sont résultat attendu. 
+Je vais réaliser une batterie de tests unitaires pour tester ma page [`app/(tabs)/my-routes/stats.tsx`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx). Pour faire ça, j'ai d'abord répertorié tous les cas d'utilisations dans un tableau avec le cas et sont résultat attendu. 
 - Tableau useCase :
 
 Catégorie | Description | Input (mockRoads et autres mocks) | Résultat attendu
@@ -86,7 +86,7 @@ Gestion du swipe | Swipe gauche depuis /stats | Route actuelle : /my-routes/stat
   | Swipe trop faible | Route actuelle : /my-routes/stats, translationX: 30 | Aucune navigation (push non appelé).
 
 - Implémentation 
-Ensuite j'ai implémenté les tests sous forme de tests unitaires, voici le liens dans le code vers ces tests : [`app/(tabs)/my-routes/stats.tsx`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx) 
+Ensuite j'ai implémenté les tests sous forme de tests unitaires, voici le liens dans le code vers ces tests : [`__tests__/uniTest/roadsStats.test.js`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/__tests__/uniTest/roadsStats.test.js) 
  
 - Bilan des tests
 Ensuite j'ai lancé les tests et voici les résultats :
