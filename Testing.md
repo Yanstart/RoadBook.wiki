@@ -63,7 +63,8 @@ _[Nombre de tests réalisés, avec des Tableaux de valeurs input/output utilisé
 
 ## Maxime Bongartz
 Je vais réaliser une batterie de tests unitaires pour tester ma page [`app/(tabs)/my-routes/stats.tsx`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx). Pour faire ça, j'ai d'abord répertorié tous les cas d'utilisations dans un tableau avec le cas et sont résultat attendu. 
-- Tableau useCase :
+
+### Tableau useCase :
 
 Catégorie | Description | Input (mockRoads et autres mocks) | Résultat attendu
 -- | -- | -- | --
@@ -85,10 +86,10 @@ Gestion du swipe | Swipe gauche depuis /stats | Route actuelle : /my-routes/stat
   | Swipe droite depuis /my-roads | Route actuelle : /my-routes/my-roads, translationX: 60 | Navigation vers /stats.
   | Swipe trop faible | Route actuelle : /my-routes/stats, translationX: 30 | Aucune navigation (push non appelé).
 
-- Implémentation 
+### Implémentation 
 Ensuite j'ai implémenté les tests sous forme de tests unitaires, voici le liens dans le code vers ces tests : [`__tests__/uniTest/roadsStats.test.js`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/__tests__/uniTest/roadsStats.test.js) 
  
-- Bilan des tests
+### Bilan des tests
 Ensuite j'ai lancé les tests et voici les résultats :
 ```
 __tests__\uniTest\roadsStats.test.js
@@ -134,7 +135,7 @@ __tests__\uniTest\weatherService.test.ts
       ✓ should not find cache item when distance is too far
       ✓ should add new item to cache and update keys
 ```
-Le code coverage pour mon fichier :
+- Le code coverage pour mon fichier :
 
 | File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
 |------------|---------|----------|---------|---------|-------------------|
@@ -147,7 +148,8 @@ Le code coverage pour mon fichier :
 - % Funcs : représente le % de fonctions définies dans le fichier qui ont été appelées/exécutées pendant les tests
 - % Lines : représente le % de lignes de code qui ont été exécutées au moins une fois pendant les tests
 
-- Conclusion : On peut voir que le fichier stats.tsx à été testé à 100% autant au niveau des instructions, des branches conditionnelles, des fonctions testées et de la proportion des lignes testées. On peut voir qu'aucunes lignes n'ont pas été testées dans la section `Uncovered Line #s`
+### Conclusion
+On peut voir que le fichier stats.tsx à été testé à 100% autant au niveau des instructions, des branches conditionnelles, des fonctions testées et de la proportion des lignes testées. On peut voir qu'aucunes lignes n'ont pas été testées dans la section `Uncovered Line #s`
 
 ---
 
