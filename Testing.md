@@ -138,7 +138,7 @@ __tests__\uniTest\weatherService.test.ts
 ```
 - Le code coverage pour mon fichier :
 
-<br>![image](https://github.com/user-attachments/assets/a215ccbb-0d26-4731-8559-039620c72905)
+![image](https://github.com/user-attachments/assets/a215ccbb-0d26-4731-8559-039620c72905)
 
 | File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
 |------------|---------|----------|---------|---------|-------------------|
