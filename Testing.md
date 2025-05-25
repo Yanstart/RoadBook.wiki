@@ -62,7 +62,8 @@ _[Lien vers le code de test produit par l'étudiant]_
 _[Nombre de tests réalisés, avec des Tableaux de valeurs input/output utilisés pour comprendre la philosophie des tests]_
 
 ## Maxime Bongartz
-J'ai réalisé une batterie de tests unitaires [`__tests__/uniTest/roadsStats.test.js`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/__tests__/uniTest/roadsStats.test.js) qui couvrent le fichier [`app/(tabs)/my-routes/stats.tsx`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx). Voici un tableau qui couvre tous les cas que j'ai trouvé :
+Je vais réaliser une batterie de tests unitaires pour tester ma page [`__tests__/uniTest/roadsStats.test.js`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/__tests__/uniTest/roadsStats.test.js). Pour faire ça, j'ai d'abord répertorié tous les cas d'utilisations dans un tableau avec le cas et sont résultat attendu. 
+- Tableau useCase :
 
 Catégorie | Description | Input (mockRoads et autres mocks) | Résultat attendu
 -- | -- | -- | --
@@ -84,10 +85,11 @@ Gestion du swipe | Swipe gauche depuis /stats | Route actuelle : /my-routes/stat
   | Swipe droite depuis /my-roads | Route actuelle : /my-routes/my-roads, translationX: 60 | Navigation vers /stats.
   | Swipe trop faible | Route actuelle : /my-routes/stats, translationX: 30 | Aucune navigation (push non appelé).
 
-
+- Implémentation 
+Ensuite j'ai implémenté les tests sous forme de tests unitaires, voici le liens dans le code vers ces tests : [`app/(tabs)/my-routes/stats.tsx`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx) 
  
-### Bilan des tests
-- rapport de testing :
+- Bilan des tests
+Ensuite j'ai lancé les tests et voici les résultats :
 ```
 __tests__\uniTest\roadsStats.test.js
   MyRoutes
@@ -132,16 +134,13 @@ __tests__\uniTest\weatherService.test.ts
       ✓ should not find cache item when distance is too far
       ✓ should add new item to cache and update keys
 ```
----
-- **Code coverage**
-Voici après avoir lancé les tests avec jtest, les résultats pour mon fichier.
+Le code coverage pour mon fichier :
 
 | File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
 |------------|---------|----------|---------|---------|-------------------|
 | stats.tsx  | 100     | 100      | 100     | 100     |                   |
 
 <br>![image](https://github.com/user-attachments/assets/a215ccbb-0d26-4731-8559-039620c72905)
-
 
 - % Stmts : représente le % d'instructions qui ont été testées
 - % Branch : représente le % de branches conditionnelles (if/else, switch, opérateurs ternaires, etc.) qui ont été testées
