@@ -63,9 +63,7 @@ _[Nombre de tests réalisés, avec des Tableaux de valeurs input/output utilisé
 
 ## Maxime Bongartz
 J'ai réalisé une batterie de tests unitaires [`__tests__/uniTest/roadsStats.test.js`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/__tests__/uniTest/roadsStats.test.js) qui couvrent le fichier [`app/(tabs)/my-routes/stats.tsx`](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/app/(tabs)/my-routes/stats.tsx). Voici un tableau qui couvre tous les cas que j'ai trouvé :
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
+
 Catégorie | Description | Input (mockRoads et autres mocks) | Résultat attendu
 -- | -- | -- | --
 Rendu initial | Données vides | { roads: [] } | 0 min, 0 km, progress-bar visible, textes “Heures totales” et “Distance totale” visibles.
@@ -86,9 +84,7 @@ Gestion du swipe | Swipe gauche depuis /stats | Route actuelle : /my-routes/stat
   | Swipe droite depuis /my-roads | Route actuelle : /my-routes/my-roads, translationX: 60 | Navigation vers /stats.
   | Swipe trop faible | Route actuelle : /my-routes/stats, translationX: 30 | Aucune navigation (push non appelé).
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+
  
 ### Bilan des tests
 - rapport de testing :
