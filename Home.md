@@ -10,7 +10,6 @@ GAY Edward | maxeouw
 zanmo wilfried | zawil-10 
 BONGARTZ Maxime | Maxion38 
 
-[Tableau US perso déplacé ici](https://github.com/Yanstart/RoadBook/wiki/Us-personelles) 
 
 
 # Wiki du Projet RoadBook
