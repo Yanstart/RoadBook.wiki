@@ -91,6 +91,7 @@ Le frontend suit une structure modulaire :
 L’application évoluera selon les retours utilisateurs et l’itération des maquettes.
 
 ## 3.3 Apparence Finale :
+```
 
 kokog@LAPTOP-A26C46CA:/mnt/c/Users/kokog/StudioProjects/RoadBook$ tree -I "node_modules|.expo|coverage"
 .
@@ -756,4 +757,4 @@ kokog@LAPTOP-A26C46CA:/mnt/c/Users/kokog/StudioProjects/RoadBook$ tree -I "node_
 └── yarn.lock
 
 123 directories, 538 files
-
+```
