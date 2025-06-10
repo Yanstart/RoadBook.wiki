@@ -40,7 +40,7 @@ Le backend suit une architecture **MVC (Modèle-Vue-Contrôleur)** organisée co
 
 ### Schéma relationnel de la base de données
 
-![Schéma relationnel](./docs/database_schema.png)
+![Schéma relationnel](https://supabase.com/dashboard/project/enuwlkyqtvdfksnkyfjj/database/schemas)
 
 La base de données repose sur **PostgreSQL** avec les principales entités suivantes :
 - **Utilisateurs** : stocke les informations des comptes.
@@ -60,7 +60,7 @@ L’application suit une architecture **client-serveur** avec un backend en **No
 
 ## 2.3 Autres diagrammes de fonctionnement et d'architecture
 
-- **Schéma de séquence** : [Schéma](./docs/sequence_diagram.png)
+- **Schéma de séquence** : [Schéma pas encore fait](./)
 - **Flux d’authentification** : [Diagramme](./docs/auth_flow.png)
 
 # 3. Frontend
@@ -85,8 +85,8 @@ Le frontend suit une structure modulaire :
 
 **Screenshots de l'application :**
 
-- Écran de connexion : ![Login](./docs/login_screen.png)
-- Page d’accueil : ![Home](./docs/home_screen.png)
+- Screen réel de l'app : ![Login](https://ephec.sharepoint.com/:b:/s/DevIII-Etudiants2025-L04-Roadmap/EZg-_WdQr5JEu4JH010zBzsBKL14lKSt54xc0IT67O8GVA?e=2kt1Yf)
+- Sur figma : ![Home](https://www.figma.com/design/8y0LndZv5cMLilWEWpsTZp/RoadBook?node-id=3-10&p=f&t=oKh8ewahKBWyJiff-0)
 
 L’application évoluera selon les retours utilisateurs et l’itération des maquettes.
 
