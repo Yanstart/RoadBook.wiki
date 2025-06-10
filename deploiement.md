@@ -2,7 +2,7 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Déploiement et Hébergement - RoadBook</h1>
 <h2>1. Mise en Ligne de l'Application</h2>
-<p>✅ <strong>Application déployée</strong> : https://roadbook-backend.onrender.com<br>
+<p>✅ <strong>Application déployée</strong> : https://roadbook.onrender.com/<br>
 ✅ <strong>Frontend accessible</strong> : Interface web responsive fonctionnelle<br>
 ✅ <strong>API opérationnelle</strong> : Endpoints documentés et testables</p>
 <h2>2. Choix d'Hébergement et Justification</h2>
