@@ -27,7 +27,7 @@ Le backend suit une architecture **MVC (Modèle-Vue-Contrôleur)** organisée co
 
 ## 1.2 Diagramme de classes UML
 
-![Diagramme de classes](./docs/uml_class_diagram.png)
+![Diagramme de classes à faire avec mehmaidjs](.)
 
 **Explication :**
 - Le **modèle utilisateur** gère les rôles et permissions.
@@ -40,7 +40,7 @@ Le backend suit une architecture **MVC (Modèle-Vue-Contrôleur)** organisée co
 
 ### Schéma relationnel de la base de données
 
-![Schéma relationnel](https://supabase.com/dashboard/project/enuwlkyqtvdfksnkyfjj/database/schemas)
+![Schéma relationnel à jour sur supabase ](https://supabase.com/dashboard/project/enuwlkyqtvdfksnkyfjj/database/schemas)
 
 La base de données repose sur **PostgreSQL** avec les principales entités suivantes :
 - **Utilisateurs** : stocke les informations des comptes.
@@ -51,7 +51,7 @@ La base de données repose sur **PostgreSQL** avec les principales entités suiv
 
 L’application suit une architecture **client-serveur** avec un backend en **Node.js (Express.js)** et un frontend en **React Native**. 
 
-![Architecture](./docs/system_architecture.png)
+![schema Architecture à faire](.)
 
 - **Frontend** : Application mobile avec React Native
 - **Backend** : API REST en Express.js connectée à PostgreSQL
@@ -61,7 +61,7 @@ L’application suit une architecture **client-serveur** avec un backend en **No
 ## 2.3 Autres diagrammes de fonctionnement et d'architecture
 
 - **Schéma de séquence** : [Schéma pas encore fait](./)
-- **Flux d’authentification** : [Diagramme](./docs/auth_flow.png)
+- **Flux d’authentification à faire** : [Diagramme](.)
 
 # 3. Frontend
 
@@ -90,12 +90,12 @@ Le frontend suit une structure modulaire :
 
 L’application évoluera selon les retours utilisateurs et l’itération des maquettes.
 
-## 3.3 Apparence Finale :
+## 3.3 structure Finale :
 ```
 
 kokog@LAPTOP-A26C46CA:/mnt/c/Users/kokog/StudioProjects/RoadBook$ tree -I "node_modules|.expo|coverage"
 .
-├── CLAUDE.md
+
 ├── README.md
 ├── TECHNICAL_DOCUMENTATION.md
 ├── app.json
