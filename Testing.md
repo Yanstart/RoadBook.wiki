@@ -153,7 +153,67 @@ __tests__\uniTest\weatherService.test.ts
 On peut voir que le fichier `stats.tsx` a été testé à 100 %, autant au niveau des instructions, des branches conditionnelles, des fonctions testées que de la proportion des lignes testées. Dans la section `Uncovered Line #s` on peut voir qu'aucune ligne n’a été oubliée.
 
 
-## 4.2 Etudiant 2
+## 4.2 Etudiant 2: Noël Junior Yando Fotso
+# Stratégie de testing du module Profil
+
+## Types de tests mis en place
+
+### Tests unitaires
+Les tests unitaires sont utilisés pour tester des fonctions et composants isolés, sans dépendances externes. Pour les fonctionnalités liées au profil, nous avons mis en place des tests unitaires pour vérifier :
+- La création correcte des données pour l'upload d'image
+- La détection des types MIME en fonction de l'extension de fichier
+- La mise à jour de l'état utilisateur après changement de photo de profil
+
+**Exemple** : `client/__tests__/uniTest/profileService.test.ts`
+
+### Tests d'intégration
+Les tests d'intégration vérifient que différents modules fonctionnent correctement ensemble. Pour le profil, nous testons l'intégration entre le service de profil côté client et l'API backend :
+- La mise à jour de l'avatar de profil via l'API
+- La gestion des erreurs API (taille d'image trop grande)
+- La gestion des erreurs de connexion
+
+**Exemple** : `client/__tests__/integration/profileService.integration.test.ts`
+
+### Tests de performance
+Nous avons également mis en place des tests de performance pour garantir que les opérations liées au profil s'exécutent dans un délai acceptable :
+- Mise à jour de l'avatar du profil en moins de 500ms
+- Mise à jour des informations du profil en moins de 300ms
+- Gestion efficace des opérations concurrentes
+
+**Exemple** : `client/__tests__/performance/profilePerformance.test.ts`
+
+## Choix des outils de test
+
+### Jest
+Nous utilisons Jest comme framework de test principal pour tous nos types de tests. Jest offre un environnement de test complet avec des fonctionnalités de mocking puissantes, ce qui est essentiel pour isoler les composants lors des tests unitaires.
+
+### React Testing Library
+Pour les tests de composants UI liés au profil, nous utilisons React Testing Library en complément de Jest, permettant de tester les composants React d'une manière qui reflète l'utilisation réelle par les utilisateurs.
+
+### Axios Mock Adapter
+Pour simuler les appels API dans nos tests d'intégration, nous utilisons des mocks d'Axios qui nous permettent de contrôler les réponses simulées du serveur sans effectuer de véritables requêtes réseau.
+
+## Base de données pour les tests
+
+Pour nos tests, nous utilisons une base de données dédiée aux tests, distincte de l'environnement de production :
+
+### Base de données de test
+- **Type** : Base de données PostgreSQL dédiée aux tests
+- **Configuration** : Définie dans les fichiers de configuration spécifiques aux tests
+- **Initialisation** : La base de données de test est initialisée avec des données de test avant l'exécution des tests et nettoyée après
+
+### TestContainers (pour les tests serveur)
+Pour certains tests serveur qui nécessitent une base de données complète, nous utilisons TestContainers qui permet de créer dynamiquement des instances Docker de bases de données PostgreSQL isolées pour les tests.
+
+## Pourquoi ces types de tests ?
+
+1. **Tests unitaires** : Essentiels pour vérifier que chaque fonction ou composant fait exactement ce qu'il est censé faire de manière isolée.
+
+2. **Tests d'intégration** : Nécessaires pour s'assurer que les différentes parties de l'application (frontend, API, backend) fonctionnent correctement ensemble, particulièrement important pour les fonctionnalités de profil qui impliquent des interactions avec le backend.
+
+3. **Tests de performance** : Critiques pour l'expérience utilisateur, surtout pour les opérations comme le téléchargement de photos de profil qui peuvent être gourmandes en ressources.
+
+Cette stratégie de test à plusieurs niveaux nous permet de détecter les problèmes à différentes étapes du développement et d'assurer la fiabilité des fonctionnalités liées au profil utilisateur.
 
 ## 4.3 Etudiant 3
 
