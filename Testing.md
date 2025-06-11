@@ -27,6 +27,10 @@ Nous avons adopté une stratégie de testing en forme de pyramide afin de garant
 
 À la base de cette pyramide, on retrouve les tests unitaires, qui permettent de valider chaque fonction ou composant de manière isolée. Viennent ensuite les tests d'intégration, qui s'assurent que les différents modules communiquent correctement entre eux. Nous avons également mis en place des tests de performance pour vérifier que les fonctionnalités critiques respectent les attentes en matière de temps de réponse. Enfin, les tests end-to-end viennent compléter l’ensemble pour valider le bon fonctionnement de l’application dans des scénarios complets proches de l’utilisation réelle.
 
+le répertoire de tests de l'application se trouvant ici:
+
+- ![lien vers le repertoir de test dans le github](https://github.com/Yanstart/RoadBook/tree/yanstart/features/profile/client/__tests__) 
+
 ## Types de tests et technologies utilisées
 
 ### Tests unitaires
@@ -41,9 +45,9 @@ Ces tests sont également réalisés avec **Jest**, en utilisant des outils de m
 
 Nous avons intégré des mesures de temps personnalisées dans notre suite de tests Jest. Cela nous permet de suivre les performances des opérations critiques (telles que les accès au cache ou les appels API) et de nous assurer qu’elles respectent les seuils définis. L’objectif est de maintenir une application fluide et réactive, même dans des scénarios de charge réalistes.
 
-### Tests end-to-end
+### Tests de performances
 
-Ces tests visent à simuler des parcours complets de l’utilisateur, depuis le lancement de l’application jusqu’à la réalisation de tâches complexes. Ils sont en cours de mise en place et s’appuieront sur un environnement stable capable de reproduire les conditions d’utilisation réelles.
+Ces tests visent à simuler 
 
 ## Utilisation de la base de données dans les tests
 
@@ -52,6 +56,61 @@ L’usage de la base de données varie selon le type de test :
 - Pour les **tests unitaires**, nous utilisons uniquement des mocks. Aucune base de données réelle n’est sollicitée, ce qui permet d’assurer une exécution rapide et isolée des tests.
 - Dans le cadre des **tests d’intégration**, une base de données PostgreSQL dédiée est utilisée. Elle est entièrement isolée de la production afin de garantir la fiabilité des résultats et d’éviter tout impact sur les données réelles.
 - Pour les **tests de performance**, les données sont également mockées. Cela nous permet d’avoir un environnement contrôlé, indispensable à la reproductibilité des mesures de performance.
+
+## Pipeline DevOps et intégration continue
+
+Le pipeline CI/CD est configuré pour exécuter des tests lors des pushes sur les branches `develop` et `main`, ainsi que lors des pull requests.
+
+L'intégration continue fait partie intégrante de notre stratégie de testing. Nous avons mis en place un pipeline GitHub Actions qui s'exécute automatiquement à chaque push sur les branches `develop` et `main`, ainsi qu'à chaque pull request.
+
+Notre pipeline comprend deux jobs principaux qui s'exécutent en parallèle. Le premier job se charge de l'analyse statique du code avec ESLint, générant un rapport HTML détaillé qui est automatiquement uploadé comme artefact GitHub. Ce rapport nous permet de maintenir la qualité du code et de détecter les problèmes potentiels avant qu'ils n'atteignent la production.
+
+Le second job exécute l'ensemble de notre suite de tests avec génération automatique du rapport de couverture. Même si les seuils de couverture ne sont pas encore atteints (nous avons volontairement configuré des seuils à 0% pour éviter de bloquer le développement), le pipeline continue de fonctionner tout en nous alertant sur les zones qui nécessitent plus de tests.
+
+Cette approche nous permet de détecter rapidement les régressions et de maintenir un niveau de qualité constant tout au long du développement. Les rapports générés sont conservés pendant 90 jours et peuvent être consultés directement depuis l'interface GitHub Actions.
+
+### Artefacts accessible ici (attention lien de télèchargement) :
+
+![ici](https://github.com/Ajkll/RoadBook/actions/runs/15580386426/artifacts/3303668273)
+
+
+Le rapport de couverture global de l'application est généré automatiquement à chaque exécution des tests et accessible via une interface web claire et détaillée avec des métriques précises par fichier et par dossier.
+
+## Commandes de Test
+
+Les tests sont intégrés directement dans le pipeline CI/CD. Vous pouvez exécuter certains tests localement en utilisant les commandes suivantes :
+
+
+
+### Tests Unitaires
+```bash
+npm test -- --t "Unitaire"
+```
+
+### Tests d'Intégration
+```bash
+npm test -- --t "Integration"
+```
+
+### Tests de Performance
+```bash
+npm test -- --t "Performance"
+```
+
+### Tests de Sécurité
+```bash
+npm test -- --t "Security"
+```
+
+### Exécution de tous les tests
+```bash
+npm test
+```
+
+
+### Image du rendue (globale) :
+
+![image](https://github.com/user-attachments/assets/a831628f-2e91-4fbe-b5f3-1a5b6a22f77c)
 
 ---
 
