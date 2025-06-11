@@ -528,5 +528,8 @@ Dans l'immédiat, nous prévoyons d'implémenter l'authentification 2FA avec TOT
 ## Contraintes du contexte étudiant
 
 Ces améliorations restent limitées par notre budget étudiant restreint et le temps de développement disponible en fin de projet. Les mesures actuellement en place couvrent néanmoins les risques principaux identifiés dans notre analyse de sécurité et respectent les exigences du cours.
+
+---
+
 **Dernière mise à jour :** 11 juin 2025  
 **Prochaine révision :** Septembre 2025
