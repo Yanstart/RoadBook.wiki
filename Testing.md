@@ -597,7 +597,7 @@ La couverture des tests est exhaustive :
 - **7 tests d'intégration** : vérifient les interactions externes
 - **3 tests de performance** : évaluent les performances dans des contextes réalistes
 
-Cette approche garantit la stabilité et la performance du service météo, tout en couvrant les scénarios critiques de gestion d'erreurs, de cache, et d'optimisation.
+Cette approche garantit la stabilité et la performance du service météo, tout en couvrant les scénarios critiques de gestion d'erreurs, de cache, et d'optimisation. Ici le resultat s'approcherais a 1 ou 2% prés de 100% si nous testions également les lignes du logger sentry de l'application , ces lignes ne sont cependant pas testés volontairement dans ce fichiez et devrait etre exclut à termes du coverage des autre fichier que le fichier propre aux log de l'application à l'exception de test d'integration ou end to end ... , ici elles sont gardé pour indiquez clairement aux membres que cette fonctonnalité n'est pas encore proprement testé par manque de temps aux vue des contraintes du projets .
 
 ## 4.4 Etudiant 4
 
