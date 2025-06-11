@@ -57,7 +57,7 @@ Elle vise à faciliter l’apprentissage de la conduite en centralisant **les se
 ## Liens vers les outils
 
 * 📌 [Gestionnaire de tâches (GitHub Projects)](https://github.com/orgs/EphecLLN/projects/4/views/1)
-* ⏳ [Gestionnaire de temps](https://app.clockify.me/dashboard)
+* ⏳ [Gestionnaire de temps](https://app.clockify.me/dashboard) ! nous utilisons finalement le fichiez excelles fournit par notre coach.
 * 📄 [Documentation de l'API](https://roadbook-backend.onrender.com/api)
 * 🎥 [Vidéo de présentation du projet final à ajouter pour la presentation](https://url_to_fill)
 * 📚 [Wiki du projet](https://github.com/Yanstart/RoadBook/wiki)
