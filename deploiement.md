@@ -218,7 +218,7 @@ jobs:
       - name: Slack Notification
         run: |
           curl -X POST ${{ secrets.SLACK_WEBHOOK }} \
-          -d "text=🚀 RoadBook v${{ github.ref_name }} déployé"
+          -d "text= RoadBook v${{ github.ref_name }} déployé"
 ```
 
 ## 7. Monitoring et Observabilité
@@ -410,4 +410,4 @@ L'application inclut une page d'informations (`AppInfo.tsx`) qui :
 
 ---
 
-**Résultat** : Infrastructure de déploiement complète, professionnelle et automatisée, avec monitoring intégré, coût maîtrisé et scalabilité assurée pour la croissance du projet RoadBook.
+**Résultat** : Infrastructure de déploiement complète, professionnelle et automatisée, avec monitoring intégré, coût maîtrisé et scalabilité pour notre projet RoadBook.
