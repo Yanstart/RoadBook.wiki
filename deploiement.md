@@ -98,7 +98,7 @@ Credentials: Local keystore management
 - **Sentry sampling** : 10% en production
 - **Firebase optimization** : Cleanup utilisateurs inactifs
 
-## 5. Versionning et Déploiement
+## 5. Versionning et Déploiement (fonctionnel devops)
 
 ### Stratégie de Versionning
 Le projet utilise **Semantic Versioning** avec `standard-version` :
@@ -181,7 +181,7 @@ jobs:
 }
 ```
 
-### Pipeline Production (À implémenter)
+### Pipeline Production (fonctionnel devops)
 ```yaml
 name: Production Deploy
 on:
