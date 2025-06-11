@@ -115,29 +115,146 @@ Ce cadre de testing nous permet de détecter les bugs tôt dans le cycle de dév
 
 # 2. Tests effectués
 
-## 2.1 Tests unitaires : Outils et Bilan
+# 2.1 Tests unitaires : Outils et Bilan
 
-[A indiquer : 
-- l'outil de test
-- le nombre de test, 
-- le code coverage
-- la méthodologie pour le choix des valeurs d'input, 
-- les tableaux input/output utilisés pour construire les tests 
-- si possible la couverture des tests concernés.  
-- Le lien vers le code des tests en question
-- si cela est relevant, l'étudiant qui a mis en place le système permettant d'effectuer les tests.
-]
+**Outil de test :** Jest v29.7.0 avec React Testing Library  
+**Configuration :**
+- **Preset :** `jest-expo` pour compatibilité React Native
+- **Setup :** Mock d'AsyncStorage et suppression des logs en mode test
+- **Coverage :** Rapports HTML et LCOV générés
 
-## 2.2 Tests d'intégration et Tests d'API : Outils et Bilan 
+### Résultats tests unitaires
 
-[Idem]
+__tests__\uniTest\DistanceChart.test.tsx
+__tests__\uniTest\profileService.test.ts
+  Profile Service - Unit Tests
+    Profile Avatar Update
+      ✓ should create proper FormData for image upload
+      ✓ should detect correct MIME type from file extension
+      ✓ should update user state with new profile picture
+__tests__\uniTest\roadsStats.test.js
+__tests__\uniTest\weatherService.test.ts
+  Weather Service - Tests Complets
+    Error Handling
+      ✓ should log error when cleanCache fails
+      ✓ should log error when findInCache fails
+      ✓ should log error when addToCache fails
+  Weather Service - Tests Complets
+    Cache Management
+      ✓ should clean cache by removing expired items
+      ✓ should handle empty cache keys gracefully
+      ✓ should log error when a cache key references a non-existent item
+      ✓ should log error when cache key references missing item in findInCache     
+      ✓ should find valid cache item matching criteria
+      ✓ should not find cache item when distance is too far
+      ✓ should not find cache item when time difference is too large
+      ✓ should not find expired cache item
+      ✓ should add new item to cache and update keys
+      ✓ should handle full cache by keeping only MAX_CACHE_ITEMS most recent items 
+      ✓ should handle corrupted cache data gracefully
+  Weather Service - Tests Complets
+    getWeather Function - Validation
+      ✓ should return null for invalid latitude
+      ✓ should return null for invalid longitude
+      ✓ should return null for invalid timestamp
+      ✓ should handle valid inputs with debug logging
+  Weather Service - Tests Complets
+    getWeather Function - Cache Behavior
+      ✓ should return cached data when available
+      ✓ should return null when offline and no cache
+  Weather Service - Tests Complets
+    getWeather Function - API Calls
+      ✓ should handle API timeout error
+      ✓ should handle 5xx server errors with retries
+      ✓ should handle API response error with status
+      ✓ should handle network error without response
+      ✓ should cache API response successfully
+      ✓ should handle empty API response
+      ✓ should handle missing weather data in API response
+      ✓ should handle missing historical hour data
+  Weather Service - Tests Complets
+    Custom Options
+      ✓ should use custom time and distance precision options
+
+**Méthodologie pour le choix des valeurs d'input :**
+- Boundary testing (valeurs limites)
+- Null/undefined handling
+- Edge cases (données vides, malformées)
+- Happy path scenarios
+
+**Liens vers les tests :**
+- Weather Service : `__tests__/uniTest/weatherService.test.ts`
+- Profile Service : `__tests__/uniTest/profileService.test.ts`
+- Road Stats : `__tests__/uniTest/roadsStats.test.js`
+- etc ... `__tests__/uniTest/xxx.yy`
+
+---
+
+# 2.2 Tests d'intégration et Tests d'API : Outils et Bilan
+
+**Outil de test :** Jest avec mocks Axios pour simulation API  
+**Nombre de tests :** 8 tests d'intégration répartis sur les services météo et profil
+
+**Méthodologie :**
+- Tests des flux complets client-serveur
+- Simulation de différents états réseau (connecté/déconnecté)
+- Validation des transformations de données
+- Gestion des cas d'erreur API
+
+**Tableaux input/output utilisés :**
+- Scenarios de cache (hit/miss/expired)
+- États réseau variés
+- Réponses API simulées (succès/erreur)
+
+**Scripts de test API :**
+- `test-api.js` : Tests de connectivité basique
+- `test-api-responses.ts` : Tests des réponses complètes
 
 
-## 2.3 Tests end-to-end : Bilan 
 
-[Idem] 
+---
+
+# 2.3 Tests end-to-end : Bilan
+
+[SECTION À IMPLÉMENTER - actuellement aucun test E2E en place]  
+**Note :** Cette section sera complétée après implémentation des tests E2E.
+
+---
 
 # 3. Rapport de test et interprétation
+
+**Commande d'exécution :** `npm run test:coverage`  
+![Rapport détaillé coverage](./detailed-coverage-report.png)
+
+**Interprétation des métriques :**
+- **Statements :** Pourcentage d'instructions exécutées
+- **Branches :** Couverture des conditions (if/else, ternaires)
+- **Functions :** Fonctions appelées au moins une fois
+- **Lines :** Lignes de code exécutées
+
+**Seuils de couverture actuels :**  
+Rappel : définis à **0% temporairement** pour phase de développement, à ajuster vers des standards plus élevés (**80%+ recommandé**).
+
+```js
+// Configuration Jest
+coverageThreshold: {
+  global: {
+    statements: 0,  // À augmenter progressivement
+    branches: 0,    // Objectif : 80%+
+    functions: 0,   // Objectif : 85%+
+    lines: 0,       // Objectif : 80%+
+  },
+}
+
+nos résutat globaux sont donc en chiffres :
+
+| Fichier      | % Statements | % Branches | % Fonctions | % Lignes | Lignes non couvertes |
+|--------------|--------------|------------|-------------|----------|------------------------|
+| Tous les fichiers | 2.31%        | 1.80%      | 1.14%       | 2.64%    | -                      |
+
+Cette application est donc encore aux stades de proof off concepts ici dans le cas d'une application réellement déstinée à la production nous viserion au minimume 85% de coverage cohérents et bien réaliser (coverage globale).
+
+```
 
 
 
