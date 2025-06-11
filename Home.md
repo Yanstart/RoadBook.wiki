@@ -63,4 +63,4 @@ Elle vise à faciliter l’apprentissage de la conduite en centralisant **les se
 
 * 📚 [Wiki du projet](https://github.com/Yanstart/RoadBook/wiki)
 
-* 📌 [Lien de distribution .apk de prod et .aab](https://github.com/Ajkll/RoadBook/releases/tag/v26.0.0)
+* 📌 [Lien de distribution .apk de prod et .aab](https://github.com/Ajkll/RoadBook/releases/tag/v26.0.0) ! à télécharger à vos risques et pérille.
