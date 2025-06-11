@@ -509,6 +509,24 @@ security_alerts:
 - **Nettoyage automatique** des artifacts sensibles
 
 ---
+# Améliorations et Solutions Sécurité
 
+## Analyse des manques identifiés
+
+Malgré une sécurisation solide du projet RoadBook 360, plusieurs aspects nécessitent encore des améliorations pour atteindre un niveau de sécurité optimal en production.
+
+Les **lacunes critiques** concernent principalement l'absence de tests de pénétration externes professionnels, car notre analyse s'est limitée aux outils automatisés comme OWASP ZAP. Un audit de sécurité complet par une société spécialisée révélerait probablement des vulnérabilités plus subtiles. De plus, nous n'avons pas encore documenté de plan de réponse aux incidents, ce qui pourrait s'avérer problématique en cas d'attaque réelle.
+
+Au niveau **moyennement critique**, l'authentification à deux facteurs n'est pas implémentée, ce qui représente un risque d'usurpation d'identité même avec des mots de passe robustes. L'absence d'un WAF (Web Application Firewall) laisse également notre API plus exposée aux attaques automatisées sophistiquées.
+
+## Solutions envisagées
+
+Dans l'immédiat, nous prévoyons d'implémenter l'authentification 2FA avec TOTP et de mettre en place un WAF basique via Cloudflare. Le certificate pinning côté mobile sera également ajouté pour renforcer la sécurité des communications.
+
+À plus long terme, un audit de sécurité externe sera nécessaire, accompagné d'un plan de réponse aux incidents formalisé et d'un système de monitoring avancé avec SIEM.
+
+## Contraintes du contexte étudiant
+
+Ces améliorations restent limitées par notre budget étudiant restreint et le temps de développement disponible en fin de projet. Les mesures actuellement en place couvrent néanmoins les risques principaux identifiés dans notre analyse de sécurité et respectent les exigences du cours.
 **Dernière mise à jour :** 11 juin 2025  
 **Prochaine révision :** Septembre 2025
