@@ -22,4 +22,4 @@ Elle doit contenir dans cet ordre :
 
 # 2. Liens vers les vidéos personnelles
 
-[Vidéo us perso de Maxime Bongartz](https://ephec.sharepoint.com/sites/DevIII-Etudiants2025-L04-Roadmap/_layouts/15/stream.aspx?id=%2Fsites%2FDevIII-Etudiants2025-L04-Roadmap%2FDocuments%20partages%2FL04-Roadmap%2FVid%C3%A9os%20US%20perso%2FBongartz-Maxime-HE202224-video-us-perso%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E9e17b969-d409-4bc0-9e27-ef4957848647)
+[Lien vers les Vidéos des membres du groupes](https://ephec.sharepoint.com/:f:/r/sites/DevIII-Etudiants2025-L04-Roadmap/Documents%20partages/L04-Roadmap/Vid%C3%A9os%20US%20perso?csf=1&web=1&e=MRsed7)
