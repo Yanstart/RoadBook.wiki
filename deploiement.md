@@ -422,4 +422,10 @@ L'application inclut une page d'informations (`AppInfo.tsx`) qui :
 
 ---
 
+# Note supplémentairement des information plus orienté pratique sont disponible dans notre readme et dans les note technique des fichier md. repartie dans le code.
+
+- [readme Global](https://github.com/Yanstart/RoadBook/blob/main/README.md)
+- [readme Server](https://github.com/Yanstart/RoadBook/blob/main/server/README.md)
+- voir également les guide.me , help.me ;
+
 **Résultat** : Infrastructure de déploiement complète, professionnelle et automatisée, avec monitoring intégré, coût maîtrisé et scalabilité pour notre projet RoadBook.
