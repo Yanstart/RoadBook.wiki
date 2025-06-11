@@ -30,7 +30,23 @@ Pour les données utilisateur spécifiques comme les achats, nous utilisons des 
 
 Toutes les fonctions de récupération incluent une gestion d'erreur robuste avec des try/catch qui retournent des tableaux vides en cas d'échec, garantissant que l'application reste fonctionnelle même si Firebase est temporairement indisponible.
 
-## 4. Architecture hybride et justification
+## 4. Exemple d'objet json envoyée en db pour driveSession.
+
+```
+    //save les données GPS lourdes dans Firebase
+    const firebaseData = {
+      sessionId: createdSession.id, // Référence vers la session DB
+      path: path, // Coordonnées GPS (lourdes)
+      weather: weather,
+      vehicle: vehicle,
+      createdAt: Timestamp.now(),
+      offline: offline || false,
+      userId: userId
+    };
+
+```
+
+## 5. Architecture hybride et justification
 
 Notre choix d'utiliser Firebase en complément de PostgreSQL répond à des besoins spécifiques. PostgreSQL gère les données critiques et structurées comme les comptes utilisateur, les sessions de conduite et les relations entre entités. Firebase prend en charge les données communautaires, le système de marketplace et surtout les coordonnées GPS volumineuses.
 
