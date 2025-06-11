@@ -250,7 +250,182 @@ Pour certains tests serveur qui nécessitent une base de données complète, nou
 
 Cette stratégie de test à plusieurs niveaux nous permet de détecter les problèmes à différentes étapes du développement et d'assurer la fiabilité des fonctionnalités liées au profil utilisateur.
 
-## 4.3 Etudiant 3
+## 4.3 – Alexis Jacobs
+
+### Objectif des tests
+
+Je vais réaliser une batterie complète de tests pour le **service météo** de l'application. Ces tests couvriront les aspects unitaires, d'intégration et de performance. Le service météo est chargé de récupérer les données météorologiques, tout en utilisant un système de cache intelligent pour optimiser les performances et limiter les appels à l'API.
+
+### Cas d'usage pour les tests unitaires
+
+Le tableau suivant présente les différents cas d'usage que je couvre dans les tests unitaires, en me concentrant sur la gestion des erreurs et la logique du cache :
+
+| Catégorie             | Description                                     | Input (mocks et paramètres)                             | Résultat attendu                                                                 |
+|----------------------|-------------------------------------------------|----------------------------------------------------------|----------------------------------------------------------------------------------|
+| Gestion des erreurs  | Erreur lors du nettoyage du cache               | `AsyncStorage.getItem` rejette avec `Error('Storage error')` | `logger.error` est appelé avec un message d'erreur approprié                   |
+|                      | Erreur lors de la recherche en cache            | `AsyncStorage.getItem` rejette avec `Error('Storage error')` | Retourne `null`, `logger.error` est appelé                                    |
+|                      | Erreur lors de l'ajout au cache                 | `AsyncStorage.setItem` rejette avec `Error('Storage error')` | `logger.error` est appelé avec un message d'erreur approprié                   |
+| Gestion du cache     | Nettoyage des éléments expirés                  | Cache avec un élément frais (1000ms) et un expiré (30j+1ms) | Seul l'élément frais est conservé, l'autre supprimé                            |
+|                      | Clé référencée mais élément inexistant          | Clés `['@WEATHER_CACHE_1', '@WEATHER_CACHE_2']`, le premier est `null` | `logger.error` est appelé, seule la clé valide est conservée                 |
+|                      | Recherche d'élément manquant                    | Clés présentes mais `item` nul                           | `logger.error` est appelé, retourne `null`                                     |
+|                      | Recherche d'élément valide                      | Cache contenant un élément correspondant                 | L'élément est retourné                                                         |
+|                      | Distance trop grande                            | `haversineDistance` retourne 2 km, seuil fixé à 1 km     | Retourne `null` car l'élément est trop éloigné                                 |
+|                      | Différence de temps trop importante             | Élément avec timestamp de 3 heures, précision de 1 heure | Retourne `null` car l'élément est trop ancien                                  |
+|                      | Élément expiré dans le cache                    | Élément créé il y a 31 jours (limite 30 jours)          | Retourne `null` car l'élément est expiré                                       |
+|                      | Ajout d'un nouvel élément                       | Nouvel élément, cache vide                              | Deux appels à `AsyncStorage.setItem` (élément + mise à jour des clés)         |
+|                      | Gestion du cache plein                          | Cache dépassant MAX_CACHE_ITEMS (50 éléments)           | Seuls les 50 éléments les plus récents sont conservés                          |
+|                      | Données corrompues dans le cache                | JSON invalide retourné par `AsyncStorage`               | Retourne `null` et gère l'erreur gracieusement                                 |
+| Validation des entrées | Latitude invalide                              | `latitude: NaN`                                          | Retourne `null`, `logger.error` est appelé                                     |
+|                      | Longitude invalide                              | `longitude: NaN`                                         | Retourne `null`, `logger.error` est appelé                                     |
+|                      | Timestamp invalide                              | `timestamp: -1`                                          | Retourne `null`, `logger.error` est appelé                                     |
+|                      | Entrées valides avec debug                      | Paramètres valides                                       | `logger.debug` est appelé avec les paramètres                                  |
+| Comportement du cache | Retour des données en cache                     | Cache valide disponible                                  | Retourne les données du cache, `logger.debug` confirme la source               |
+|                      | Mode hors ligne sans cache                      | `isConnected: false`, pas de cache                      | Retourne `null`, `logger.info` indique l'absence de connexion                  |
+| Appels API           | Timeout de l'API                                | `axios` rejette avec code `ECONNABORTED`                | Retourne `null`, `logger.error` indique le timeout                             |
+|                      | Erreurs serveur 5xx avec retry                  | Premier appel échoue (500), retry réussit               | Retourne les données après retry, `logger.warn` pour les échecs                |
+|                      | Erreur API avec statut                          | Erreur 400 avec message                                 | Retourne `null`, `logger.error` avec détails de l'erreur                       |
+|                      | Erreur réseau sans réponse                      | Erreur réseau générique                                 | Retourne `null`, `logger.error` indique un problème réseau                     |
+|                      | Mise en cache de la réponse API                 | Réponse API valide                                      | Données sauvegardées en cache, `logger.debug` confirme la sauvegarde           |
+|                      | Réponse API vide                                | `response.data` est `null`                              | Retourne `null`, `logger.warn` indique une réponse vide                        |
+|                      | Données météo manquantes                        | Réponse sans `currentConditions`                        | Retourne `null`, `logger.warn` indique l'absence de données météo              |
+|                      | Données historiques manquantes                  | Réponse sans données d'heure pour timestamp historique  | Retourne `null`, `logger.warn` indique l'absence de données                    |
+| Options personnalisées | Précision temps/distance personnalisée        | `timePrecisionHours: 3`, `distancePrecisionMeters: 2000` | Utilise les paramètres personnalisés pour la recherche en cache                |
+
+---
+
+### Organisation des fichiers de tests
+
+Les tests sont organisés dans trois fichiers distincts, chacun ciblant une facette du service :
+
+- `__tests__/uniTest/weatherService.test.ts` pour les tests unitaires
+- `__tests__/integration/weatherService.integration.test.ts` pour les tests d'intégration
+- `__tests__/performance/weatherPerformance.test.ts` pour les tests de performance
+
+---
+
+### Architecture des tests
+
+#### Tests unitaires
+
+Ces tests valident les fonctions `cleanCache`, `findInCache` et `addToCache` de manière isolée. Toutes les dépendances sont mockées (AsyncStorage, logger, haversineDistance), ce qui permet de se concentrer uniquement sur la logique métier. Les scénarios testés couvrent à la fois la gestion des erreurs, le traitement du cache et la validation des données.
+
+#### Tests d'intégration
+
+L'objectif ici est de valider l'interaction entre le service météo, l'API distante et le système de cache. Les tests simulent différents contextes (connexion réseau active ou non, présence ou absence de données en cache). Ils permettent d'évaluer le bon déroulement des flux de récupération de données dans des conditions proches de l'utilisation réelle.
+
+#### Tests de performance
+
+Ces tests mesurent les performances du service météo, en particulier l'impact du cache sur les temps de réponse. Ils simulent des requêtes dans différents scénarios, y compris des accès concurrents, pour s'assurer que les performances restent satisfaisantes même en situation de charge.
+
+---
+
+### Résultats des tests
+
+#### Tests unitaires
+```
+Weather Service - Tests Complets
+  Error Handling
+    ✓ should log error when cleanCache fails
+    ✓ should log error when findInCache fails
+    ✓ should log error when addToCache fails
+  Cache Management
+    ✓ should clean cache by removing expired items
+    ✓ should handle empty cache keys gracefully
+    ✓ should log error when a cache key references a non-existent item
+    ✓ should log error when cache key references missing item in findInCache     
+    ✓ should find valid cache item matching criteria
+    ✓ should not find cache item when distance is too far
+    ✓ should not find cache item when time difference is too large
+    ✓ should not find expired cache item
+    ✓ should add new item to cache and update keys
+    ✓ should handle full cache by keeping only MAX_CACHE_ITEMS most recent items 
+    ✓ should handle corrupted cache data gracefully
+  getWeather Function - Validation
+    ✓ should return null for invalid latitude
+    ✓ should return null for invalid longitude
+    ✓ should return null for invalid timestamp
+    ✓ should handle valid inputs with debug logging
+  getWeather Function - Cache Behavior
+    ✓ should return cached data when available
+    ✓ should return null when offline and no cache
+  getWeather Function - API Calls
+    ✓ should handle API timeout error
+    ✓ should handle 5xx server errors with retries
+    ✓ should handle API response error with status
+    ✓ should handle network error without response
+    ✓ should cache API response successfully
+    ✓ should handle empty API response
+    ✓ should handle missing weather data in API response
+    ✓ should handle missing historical hour data
+  Custom Options
+    ✓ should use custom time and distance precision options
+```
+
+#### Tests d'intégration
+```
+Weather Service - Real Integration Tests
+  ✓ should fetch fresh data from API when no cache exists
+  ✓ should return cached data when valid cache exists
+  ✓ should return null when offline and no cache
+  Edge Cases
+    ✓ should handle empty cache keys in findInCache
+    ✓ should return null when API returns no data
+    ✓ should handle API errors gracefully
+  ✓ should fetch fresh data when cache is expired
+```
+
+#### Tests de performance
+```
+Weather Service Performance Tests
+  ✓ should respond under 300ms for cached requests
+  ✓ should cache improve response time significantly
+  ✓ should handle concurrent requests efficiently
+```
+
+---
+
+### Couverture de code
+
+![image](https://github.com/user-attachments/assets/053743c9-f068-472e-b1ed-c195c1eb81b3)
+
+Couverture détaillée par fichier :
+
+| Fichier              | % Stmts | % Branch | % Funcs | % Lines | Lignes non couvertes |
+|----------------------|---------|----------|---------|---------|----------------------|
+| weather.ts           | 94.53   | 87.35    | 88.88   | 94.26   | 191,313,324-331      |
+
+Lien vers l'artefact complet : [Rapport de couverture](https://github.com/Ajkll/RoadBook/actions/runs/15580386426/artifacts/3303668273)
+
+---
+
+### Métriques de performance
+
+- **Requêtes avec cache** : Temps de réponse inférieur à 300 ms
+- **Gain via le cache** : Réduction significative du temps d'accès aux données météo
+- **Requêtes concurrentes** : 5 requêtes simultanées traitées en moins de 1000 ms
+
+---
+
+### Outils utilisés
+
+Les tests reposent sur les outils suivants :
+
+- **Jest** pour l'ensemble des tests
+- **AsyncStorage Mock** pour simuler le stockage local
+- **Axios Mock** pour simuler les appels API
+- **Performance Monitoring personnalisé** pour mesurer avec précision les temps d'exécution
+
+---
+
+### Conclusion
+
+La couverture des tests est exhaustive :
+
+- **28 tests unitaires** : assurent la robustesse interne du service
+- **7 tests d'intégration** : vérifient les interactions externes
+- **3 tests de performance** : évaluent les performances dans des contextes réalistes
+
+Cette approche garantit la stabilité et la performance du service météo, tout en couvrant les scénarios critiques de gestion d'erreurs, de cache, et d'optimisation.
 
 ## 4.4 Etudiant 4
 
