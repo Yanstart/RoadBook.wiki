@@ -20,8 +20,31 @@ INDIVIDUEL
 ```
 
 # 1. Présentation globale des tests
+Méthodologie globale
+Notre stratégie de testing adopte une approche en pyramide avec plusieurs niveaux de tests pour garantir la qualité et la fiabilité de l'application RoadBook. Nous avons mis en place une méthodologie rigoureuse qui couvre différents aspects de l'application :
 
-[Méthodologie globale, liste des types de test (unitaire, intégration, ...), et pour chacun, quelle technologie de test a été utilisée + justification]
+Tests unitaires : Forme la base de notre pyramide de tests, testant chaque fonction et composant de manière isolée
+Tests d'intégration : Vérifient que les différents modules communiquent correctement entre eux
+Tests de performance : S'assurent que les fonctionnalités critiques respectent les temps de réponse attendus
+Tests end-to-end : 
+
+Types de tests et technologies utilisées
+Tests unitaires
+Technologie : Jest + React Testing Library + React Native Testing Library
+Justification : Jest est le framework de test standard pour les projets React/React Native, offrant un écosystème complet avec mocking, assertions et code coverage intégrés. React Testing Library nous permet de tester les composants de manière proche de l'utilisation réelle par l'utilisateur.
+Tests d'intégration
+Technologie : Jest + Axios Mock Adapter + AsyncStorage Mock
+Justification : Utilisation de Jest avec des mocks sophistiqués pour simuler les interactions entre services (API, stockage local) sans dépendre d'infrastructures externes. Axios Mock Adapter permet de simuler précisément les réponses API.
+Tests de performance
+Technologie : Jest avec mesures de temps personnalisées
+Justification : Jest couplé à des fonctions de mesure de performance nous permet de vérifier que les opérations critiques (cache, requêtes API) respectent les seuils de performance définis.
+Tests end-to-end 
+Base de données pour les tests
+Nous utilisons plusieurs approches selon le type de test :
+
+Tests unitaires : Mocks complets, aucune base de données réelle
+Tests d'intégration : Base de données PostgreSQL dédiée aux tests, isolée de la production
+Tests de performance : Données mockées pour garantir la reproductibilité des mesures
 
 # 2. Tests effectués
 
