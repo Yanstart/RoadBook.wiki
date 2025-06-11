@@ -59,6 +59,7 @@ Elle vise à faciliter l’apprentissage de la conduite en centralisant **les se
 * 📌 [Gestionnaire de tâches (GitHub Projects)](https://github.com/orgs/EphecLLN/projects/4/views/1)
 * ⏳ [Gestionnaire de temps](https://app.clockify.me/dashboard) ! nous utilisons finalement le fichiez excelles fournit par notre coach et présent sur teams.
 * 📄 [Documentation de l'API](https://roadbook-backend.onrender.com/api)
-* 🎥 [Vidéo de présentation du projet final à ajouter pour la presentation](https://url_to_fill)
-* 📚 [Wiki du projet](https://github.com/Yanstart/RoadBook/wiki)
+* 🎥 [Vidéo RoadBook](https://ephec.sharepoint.com/sites/DevIII-Etudiants2025-L04-Roadmap/_layouts/15/stream.aspx?id=%2Fsites%2FDevIII-Etudiants2025-L04-Roadmap%2FDocuments%20partages%2FL04-Roadmap%2FRoadBook%20tracker%20V4%2Emov&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E183b68f6-8171-40a8-9c11-583d69bbeb3a)
 
+* 📚 [Wiki du projet](https://github.com/Yanstart/RoadBook/wiki)
+* 📌 [Lien de distribution .apk de prod et .aab](https://github.com/Ajkll/RoadBook/releases/tag/v26.0.0)
