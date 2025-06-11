@@ -85,8 +85,8 @@ Le frontend suit une structure modulaire :
 
 **Screenshots de l'application :**
 
-- Screen réel de l'app : ![Login](https://ephec.sharepoint.com/:b:/s/DevIII-Etudiants2025-L04-Roadmap/EZg-_WdQr5JEu4JH010zBzsBKL14lKSt54xc0IT67O8GVA?e=2kt1Yf)
-- Sur figma : ![Home](https://www.figma.com/design/8y0LndZv5cMLilWEWpsTZp/RoadBook?node-id=3-10&p=f&t=oKh8ewahKBWyJiff-0)
+- Screen réel de l'app : [Login](https://ephec.sharepoint.com/:b:/s/DevIII-Etudiants2025-L04-Roadmap/EZg-_WdQr5JEu4JH010zBzsBKL14lKSt54xc0IT67O8GVA?e=2kt1Yf)
+- Sur figma : [Home](https://www.figma.com/design/8y0LndZv5cMLilWEWpsTZp/RoadBook?node-id=3-10&p=f&t=oKh8ewahKBWyJiff-0)
 
 L’application évoluera selon les retours utilisateurs et l’itération des maquettes.
 
