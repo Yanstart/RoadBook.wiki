@@ -1,39 +1,39 @@
-# Résumé coaching 5.a
-```diff
-+ Qu'avez vous comme données dans Firebase ? Quel est le format ?
-+ Comment enregistrez-vous les données ? A la main ? Avec l'application ? Avec le projet d'électronique ?
-+ Comment récupérez-vous les données ?
-```
+# Résumé coaching 5.a - Firebase
 
-## 1. Les données dans Firebase
+## 1. Données stockées dans Firebase
 
-Firebase est utilisé pour stocker certaines données spécifiques du projet, notamment :
-- **Utilisateurs** : Informations liées à l'authentification et aux rôles.
-- **Logs d'activité** : Suivi des actions effectuées dans l'application.
-- **Notifications** : Messages envoyés en temps réel aux utilisateurs.
-- **Données temporaires** : Informations à usage court, comme les sessions.
+Notre projet utilise Firebase principalement pour stocker des données communautaires et des informations lourdes qui ne conviennent pas à notre base de données relationnelle PostgreSQL. Les données sont organisées en plusieurs collections Firestore.
 
-Toutes ces données sont stockées au format **JSON** dans Firestore.
+La collection `community` contient tous les profils utilisateurs de la partie sociale de l'application. Chaque document inclut le pseudo, l'avatar (pdp), la bio, les publications, l'image de fond et le nombre de followers. Ces données sont stockées au format JSON avec les métadonnées utilisateur.
 
-## 2. Enregistrement de données
+Pour le marketplace intégré, nous utilisons trois collections interconnectées. La collection `marketplace` stocke tous les articles mis en vente avec leur titre, description, prix, informations du vendeur, URL de l'image, date de création et statut (actif, vendu, supprimé). Les achats sont enregistrés dans la collection `purchases` qui contient l'ID de l'article, l'acheteur, le prix payé, et toutes les informations de l'article dupliquées pour éviter les requêtes multiples. Une collection `transactions` gère les aspects financiers avec les montants, statuts et références aux parties impliquées.
 
-Les données sont enregistrées dans Firebase via plusieurs méthodes :
-- **Automatiquement par l’application** : Lorsqu’un utilisateur s’inscrit ou interagit avec l'application.
-- **Avec des scripts backend** : Pour gérer des mises à jour ou stocker des logs d’activité.
-- **Par l’interface Firebase** : En cas de tests ou de corrections manuelles.
+La collection `driveSessionsGPS` est particulièrement importante car elle stocke les coordonnées GPS des sessions de conduite. Comme ces données sont très volumineuses (parfois plusieurs centaines de points GPS par session), nous les séparons de notre base principale. Chaque document contient la référence vers la session dans PostgreSQL, le parcours complet avec toutes les coordonnées, les données météo, le type de véhicule et l'horodatage.
 
-## 3. Récupération de données
+## 2. Enregistrement des données
 
-Les données sont récupérées via :
-- **Requêtes directes depuis l’application** : Grâce au SDK Firebase.
-- **API Backend** : Certaines données sont récupérées et traitées avant d’être exposées au frontend.
-- **Notifications en temps réel** : Firebase Firestore envoie automatiquement des mises à jour aux clients abonnés aux collections de données.
+L'enregistrement des données se fait exclusivement de manière automatique par l'application, sans intervention manuelle. Nous n'utilisons jamais l'interface Firebase pour ajouter des données manuellement.
 
-## 4. Infos utiles pour comprendre le travail effectué et l'utilisation de Firebase au sein de votre projet
+Pour les sessions de conduite, l'enregistrement se déclenche automatiquement quand l'utilisateur termine sa session. La fonction `saveDriveSession()` dans `driveSession.ts` s'occupe de sauvegarder d'abord les métadonnées dans PostgreSQL, puis les coordonnées GPS lourdes dans Firebase avec `addDoc(collection(db, 'driveSessionsGPS'))`. Cette approche hybride nous permet d'optimiser les performances tout en gardant une cohérence des données.
 
-- **Authentification avec Firebase Auth** : Sécurisation des utilisateurs.
-- **Utilisation de Firestore pour les données dynamiques** : Permet un accès rapide et une synchronisation en temps réel.
-- **Gestion des notifications avec Firebase Cloud Messaging (FCM)** : Notifications push sur mobile.
-- **Sécurisation des accès via Firestore Rules** : Définition des droits d'accès aux données en fonction des rôles utilisateurs.
+Le marketplace fonctionne différemment avec des interactions utilisateur directes. Quand un utilisateur ajoute un article, `addMarketplaceItem()` upload d'abord l'image vers Firebase Storage avec `uploadBytes()`, récupère l'URL avec `getDownloadURL()`, puis sauvegarde toutes les métadonnées dans Firestore. Les achats sont gérés par `purchaseItem()` qui utilise des transactions batch pour garantir la cohérence entre la mise à jour de l'article et la création de l'enregistrement d'achat.
 
-L’intégration de Firebase dans le projet permet ainsi une gestion fluide des utilisateurs, des sessions et des notifications, tout en conservant une architecture hybride avec PostgreSQL pour les données critiques.
+Tous les timestamps utilisent `serverTimestamp()` pour éviter les problèmes de synchronisation entre les appareils, et nous utilisons `writeBatch()` pour les opérations qui doivent être atomiques.
+
+## 3. Récupération des données
+
+La récupération des données se fait principalement via des requêtes Firestore standard. Pour la communauté, `getDocsFromCommunity()` récupère tous les profils avec `getDocs(collection(db, 'community'))` et mappe les données pour s'assurer que tous les champs optionnels ont des valeurs par défaut.
+
+Le marketplace utilise des requêtes plus complexes avec `query()`, `where()` et `orderBy()` pour filtrer les articles actifs et les trier par date. Par exemple, `getMarketplaceItems()` récupère uniquement les articles qui ne sont ni vendus ni supprimés, triés du plus récent au plus ancien.
+
+Pour les données utilisateur spécifiques comme les achats, nous utilisons des requêtes filtrées avec l'ID utilisateur. `getUserPurchases()` récupère l'historique d'achat complet avec tous les détails de l'article stockés directement dans l'enregistrement d'achat, évitant ainsi des requêtes supplémentaires vers la collection marketplace.
+
+Toutes les fonctions de récupération incluent une gestion d'erreur robuste avec des try/catch qui retournent des tableaux vides en cas d'échec, garantissant que l'application reste fonctionnelle même si Firebase est temporairement indisponible.
+
+## 4. Architecture hybride et justification
+
+Notre choix d'utiliser Firebase en complément de PostgreSQL répond à des besoins spécifiques. PostgreSQL gère les données critiques et structurées comme les comptes utilisateur, les sessions de conduite et les relations entre entités. Firebase prend en charge les données communautaires, le système de marketplace et surtout les coordonnées GPS volumineuses.
+
+Cette architecture hybride nous permet de tirer parti des avantages de chaque système. Firestore excelle pour les données dénormalisées et les requêtes flexibles nécessaires au marketplace et à la communauté. Firebase Storage gère efficacement les images avec des URLs optimisées et un CDN intégré. Pour les coordonnées GPS, la capacité de Firestore à stocker des documents JSON complexes est parfaite pour nos tableaux de points GPS.
+
+Le système fonctionne avec des références croisées entre les deux bases de données, comme dans `driveSessionsGPS` où nous stockons l'ID de la session PostgreSQL pour maintenir la cohérence des données tout en séparant les préoccupations selon le type de données.
