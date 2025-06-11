@@ -601,3 +601,9 @@ Cette approche garantit la stabilité et la performance du service météo, tout
 
 ## 4.4 Etudiant 4
 
+
+# Note supplémentairement des information plus orienté pratique sont disponible dans notre readme et dans les note technique des fichier md. repartie dans le code.
+
+- [readme Global](https://github.com/Yanstart/RoadBook/blob/main/README.md)
+- [readme Server](https://github.com/Yanstart/RoadBook/blob/main/server/README.md)
+- voir également les guide.me , help.me ;
