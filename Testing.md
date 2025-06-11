@@ -29,7 +29,7 @@ Nous avons adopté une stratégie de testing en forme de pyramide afin de garant
 
 le répertoire de tests de l'application se trouvant ici:
 
-- ![lien vers le repertoir de test dans le github](https://github.com/Yanstart/RoadBook/tree/yanstart/features/profile/client/__tests__) 
+- [lien vers le répertoire de test dans le github](https://github.com/Yanstart/RoadBook/tree/yanstart/features/profile/client/__tests__) 
 
 ## Types de tests et technologies utilisées
 
@@ -44,10 +44,6 @@ Ces tests sont également réalisés avec **Jest**, en utilisant des outils de m
 ### Tests de performance
 
 Nous avons intégré des mesures de temps personnalisées dans notre suite de tests Jest. Cela nous permet de suivre les performances des opérations critiques (telles que les accès au cache ou les appels API) et de nous assurer qu’elles respectent les seuils définis. L’objectif est de maintenir une application fluide et réactive, même dans des scénarios de charge réalistes.
-
-### Tests de performances
-
-Ces tests visent à simuler 
 
 ## Utilisation de la base de données dans les tests
 
@@ -71,7 +67,7 @@ Cette approche nous permet de détecter rapidement les régressions et de mainte
 
 ### Artefacts accessible ici (attention lien de télèchargement) :
 
-![ici](https://github.com/Ajkll/RoadBook/actions/runs/15580386426/artifacts/3303668273)
+[ici](https://github.com/Ajkll/RoadBook/actions/runs/15580386426/artifacts/3303668273)
 
 
 Le rapport de couverture global de l'application est généré automatiquement à chaque exécution des tests et accessible via une interface web claire et détaillée avec des métriques précises par fichier et par dossier.
