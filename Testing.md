@@ -20,31 +20,43 @@ INDIVIDUEL
 ```
 
 # 1. Présentation globale des tests
-Méthodologie globale
-Notre stratégie de testing adopte une approche en pyramide avec plusieurs niveaux de tests pour garantir la qualité et la fiabilité de l'application RoadBook. Nous avons mis en place une méthodologie rigoureuse qui couvre différents aspects de l'application :
 
-Tests unitaires : Forme la base de notre pyramide de tests, testant chaque fonction et composant de manière isolée
-Tests d'intégration : Vérifient que les différents modules communiquent correctement entre eux
-Tests de performance : S'assurent que les fonctionnalités critiques respectent les temps de réponse attendus
-Tests end-to-end : 
+## Méthodologie générale
 
-Types de tests et technologies utilisées
-Tests unitaires
-Technologie : Jest + React Testing Library + React Native Testing Library
-Justification : Jest est le framework de test standard pour les projets React/React Native, offrant un écosystème complet avec mocking, assertions et code coverage intégrés. React Testing Library nous permet de tester les composants de manière proche de l'utilisation réelle par l'utilisateur.
-Tests d'intégration
-Technologie : Jest + Axios Mock Adapter + AsyncStorage Mock
-Justification : Utilisation de Jest avec des mocks sophistiqués pour simuler les interactions entre services (API, stockage local) sans dépendre d'infrastructures externes. Axios Mock Adapter permet de simuler précisément les réponses API.
-Tests de performance
-Technologie : Jest avec mesures de temps personnalisées
-Justification : Jest couplé à des fonctions de mesure de performance nous permet de vérifier que les opérations critiques (cache, requêtes API) respectent les seuils de performance définis.
-Tests end-to-end 
-Base de données pour les tests
-Nous utilisons plusieurs approches selon le type de test :
+Nous avons adopté une stratégie de testing en forme de pyramide afin de garantir la qualité et la fiabilité de l'application **RoadBook**. Cette approche repose sur plusieurs niveaux de tests complémentaires, chacun ciblant un aspect spécifique de l'application.
 
-Tests unitaires : Mocks complets, aucune base de données réelle
-Tests d'intégration : Base de données PostgreSQL dédiée aux tests, isolée de la production
-Tests de performance : Données mockées pour garantir la reproductibilité des mesures
+À la base de cette pyramide, on retrouve les tests unitaires, qui permettent de valider chaque fonction ou composant de manière isolée. Viennent ensuite les tests d'intégration, qui s'assurent que les différents modules communiquent correctement entre eux. Nous avons également mis en place des tests de performance pour vérifier que les fonctionnalités critiques respectent les attentes en matière de temps de réponse. Enfin, les tests end-to-end viennent compléter l’ensemble pour valider le bon fonctionnement de l’application dans des scénarios complets proches de l’utilisation réelle.
+
+## Types de tests et technologies utilisées
+
+### Tests unitaires
+
+Nous utilisons **Jest**, couplé à **React Testing Library** et **React Native Testing Library**. Ce choix s’explique par la robustesse de Jest, qui est le framework de référence pour les projets React et React Native. Il fournit un environnement de test complet avec des fonctionnalités intégrées telles que le mocking, les assertions et le calcul de la couverture de code. Grâce à React Testing Library, nous testons nos composants en nous rapprochant le plus possible du comportement réel de l’utilisateur.
+
+### Tests d’intégration
+
+Ces tests sont également réalisés avec **Jest**, en utilisant des outils de mock comme **Axios Mock Adapter** pour simuler les réponses d’API et un mock d’**AsyncStorage** pour émuler le stockage local. Cette approche nous permet de tester les interactions entre services sans avoir à dépendre d’infrastructures externes, tout en gardant un haut niveau de précision dans la simulation des comportements attendus.
+
+### Tests de performance
+
+Nous avons intégré des mesures de temps personnalisées dans notre suite de tests Jest. Cela nous permet de suivre les performances des opérations critiques (telles que les accès au cache ou les appels API) et de nous assurer qu’elles respectent les seuils définis. L’objectif est de maintenir une application fluide et réactive, même dans des scénarios de charge réalistes.
+
+### Tests end-to-end
+
+Ces tests visent à simuler des parcours complets de l’utilisateur, depuis le lancement de l’application jusqu’à la réalisation de tâches complexes. Ils sont en cours de mise en place et s’appuieront sur un environnement stable capable de reproduire les conditions d’utilisation réelles.
+
+## Utilisation de la base de données dans les tests
+
+L’usage de la base de données varie selon le type de test :
+
+- Pour les **tests unitaires**, nous utilisons uniquement des mocks. Aucune base de données réelle n’est sollicitée, ce qui permet d’assurer une exécution rapide et isolée des tests.
+- Dans le cadre des **tests d’intégration**, une base de données PostgreSQL dédiée est utilisée. Elle est entièrement isolée de la production afin de garantir la fiabilité des résultats et d’éviter tout impact sur les données réelles.
+- Pour les **tests de performance**, les données sont également mockées. Cela nous permet d’avoir un environnement contrôlé, indispensable à la reproductibilité des mesures de performance.
+
+---
+
+Ce cadre de testing nous permet de détecter les bugs tôt dans le cycle de développement, de valider les comportements attendus et de garantir une expérience utilisateur fluide et cohérente tout au long de l’utilisation de l’application.
+
 
 # 2. Tests effectués
 
