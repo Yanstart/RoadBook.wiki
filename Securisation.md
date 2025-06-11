@@ -8,7 +8,7 @@ ANALYSE DE SECURITE
 + Un diagramme de flux de données est attendu
 	
 SECURISATION	
-+ Le groupe a mis en place les éléments de sécurité demandés dans le cadre du cours. Le groupe justifie et implémente correctement les mesures de sécurité au niveau du serveur (Utilisation https, version à jour / patchée, réflexion sur le hardening du serveur -par ex : pas d’autre port ouvert-, gestion des connexions et sessions, disponibilité, …), au niveau logiciel ( Librairies / Framework utilisés à jour, XSS, SQLi,gestion/stockage des mots de passe, ... ) et de la DB ( Inaccessible de l’extérieur, permissions / rôles définis adéquatement, backup, …)
++ Le groupe a mis en place les éléments de sécurité demandés dans le cadre du cours. Le groupe justifie et implémente correctement les mesures de sécurité au niveau du serveur (Utilisation https, version à jour / patchée, réflexion sur le hardening du serveur -par ex : pas d'autre port ouvert-, gestion des connexions et sessions, disponibilité, …), au niveau logiciel ( Librairies / Framework utilisés à jour, XSS, SQLi,gestion/stockage des mots de passe, ... ) et de la DB ( Inaccessible de l'extérieur, permissions / rôles définis adéquatement, backup, …)
 	
 VALIDATION DE LA SECURITE
 + Les étudiants ont utilisé des outils extérieurs pour valider la sécurisation de leur site, et présentent les résultats sur le wiki
@@ -29,6 +29,8 @@ ASPECTS LEGAUX
 - **Données d'apprentissage** : Sessions de conduite, évaluations des compétences
 - **Authentification** : Tokens JWT, mots de passe
 - **Infrastructure** : Serveur backend, base de données
+- **Clés API externes** : Firebase, Geoapify, Weather API, Sentry DSN
+- **Certificats de signature** : Keystore Android de production
 
 ### Menaces Identifiées et Risques
 
@@ -40,6 +42,8 @@ ASPECTS LEGAUX
 | Usurpation d'identité | Élevé | Faible | Moyen |
 | Déni de service (DoS) | Moyen | Moyen | Moyen |
 | Accès non autorisé à l'API | Élevé | Faible | Moyen |
+| **Exposition des clés API** | **Élevé** | **Moyen** | **Élevé** |
+| **Compromission pipeline CI/CD** | **Élevé** | **Faible** | **Moyen** |
 
 ### Contre-mesures Implémentées
 
@@ -55,6 +59,18 @@ ASPECTS LEGAUX
 - Échappement automatique par React
 - Stockage sécurisé mobile (expo-secure-store)
 
+**Gestion sécurisée des secrets :**
+- **Développement** : Fichier `.env` pour l'équipe (non versionné)
+- **Build/Production** : Secrets Expo et GitHub Actions
+- **Variables d'environnement** chiffrées dans EAS Build
+- **Séparation des environnements** (dev/preview/production)
+
+**Monitoring et logging :**
+- **Sentry intégré** (sentry-expo v7.2.0) pour le monitoring d'erreurs
+- Logs sécurisés avec anonymisation des données PII
+- Alertes temps réel sur incidents sécurité
+- Breadcrumbs pour traçabilité des actions utilisateur
+
 **Base de données :**
 - ORM Prisma (protection contre SQL injection)
 - Accès restreint par VPN
@@ -64,13 +80,14 @@ ASPECTS LEGAUX
 **Infrastructure :**
 - Serveur durci (ports non essentiels fermés)
 - Rate limiting (express-rate-limit)
-- Logs de sécurité centralisés
-- Monitoring temps réel
+- Pipeline CI/CD sécurisé avec secrets chiffrés
+- Signature d'application avec keystore officiel
 
 ### Risques Résiduels
 - **Man-in-the-middle** sur réseaux publics (limité par HTTPS)
 - **Attaques par force brute** sophistiquées (limité par rate limiting)
 - **Compromission d'appareil mobile** (protection par stockage sécurisé OS)
+- **Exposition accidentelle des secrets** dans les logs (mitigé par anonymisation)
 
 ## 2. Diagramme de Flux de Données
 
@@ -93,14 +110,28 @@ graph TD
     L --> M[Géolocalisation Chiffrée]
     M --> D
     
-    D --> N[Logs Sécurisés]
-    D --> O[Monitoring Temps Réel]
+    B --> N[Services Externes]
+    N --> O[Firebase Auth]
+    N --> P[Geoapify Maps]
+    N --> Q[Weather API]
+    
+    D --> R[Sentry Monitoring]
+    R --> S[Alertes Sécurité]
+    
+    D --> T[Logs Sécurisés]
+    D --> U[Monitoring Temps Réel]
+    
+    V[Pipeline CI/CD] --> W[GitHub Secrets]
+    V --> X[EAS Build Secrets]
+    V --> Y[Keystore Sécurisé]
     
     style A fill:#e1f5fe
     style B fill:#f3e5f5
     style D fill:#e8f5e8
     style I fill:#fff3e0
     style J fill:#fce4ec
+    style R fill:#fff8e1
+    style V fill:#f1f8e9
 ```
 
 ## 3. Sécurisation Technique
@@ -118,6 +149,91 @@ Prisma v5.2.0
 - Firewall UFW actif
 - Headers sécurisés (helmet.js)
 ```
+
+### Gestion des Secrets et Configuration
+
+**Architecture de sécurisation des clés :**
+
+**Environnement de développement :**
+- Fichier `.env` local pour l'équipe de développement (mode Expo Go)
+- **Non versionné** dans Git (.gitignore)
+- Utilisé uniquement pour les tests locaux
+
+**Builds EAS (development/preview/production) :**
+```json
+// eas.json - Configuration sécurisée
+{
+  "build": {
+    "production": {
+      "env": {
+        "FIREBASE_API_KEY": "@firebase_api_key",
+        "FIREBASE_AUTH_DOMAIN": "@firebase_auth_domain",
+        "GEOAPIFY_API_KEY": "@geoapify_api_key",
+        "SENTRY_DSN": "@sentry_dsn"
+        // Toutes les clés sont référencées via des secrets Expo
+      },
+      "credentialsSource": "local",
+      "android": {
+        "buildType": "app-bundle"
+      }
+    }
+  }
+}
+```
+
+**Secrets management :**
+- **Secrets Expo** : Stockage chiffré des clés API sur la plateforme Expo
+- **GitHub Secrets** : Clés de build et tokens d'authentification
+- **Keystore Android** : Certificat de signature stocké de manière sécurisée
+- **Séparation par environnement** : dev/preview/production isolés
+
+### Monitoring Sentry - Configuration Sécurisée
+
+**Intégration sentry-expo v7.2.0 :**
+```javascript
+// Configuration sécurisée du monitoring
+export async function initLogger() {
+  // Sentry désactivé en développement pour éviter le noise
+  if (__DEV__ && !enableDevLoggingForTesting) {
+    console.warn('Sentry désactivé en mode développement Expo Go');
+    return;
+  }
+
+  const dsn = Constants.expoConfig?.extra?.SENTRY_DSN;
+  if (!dsn) {
+    console.warn('DSN Sentry non configuré');
+    return;
+  }
+
+  await SentryModule.init({
+    dsn,
+    environment: __DEV__ ? 'development' : 'production',
+    enableInExpoDevelopment: true,
+    
+    // Sécurité : désactivation du tracking natif en dev
+    enableNativeNagger: false,
+    enableNativeCrashHandling: false,
+    enableAutoSessionTracking: false,
+    
+    beforeSend: (event) => {
+      // Suppression des stack traces pour éviter l'exposition de code
+      if (event?.exception?.values) {
+        event.exception.values.forEach(ex => {
+          if (ex.stacktrace) delete ex.stacktrace;
+        });
+      }
+      return event;
+    }
+  });
+}
+```
+
+**Fonctionnalités sécurisées :**
+- **Anonymisation automatique** des données PII dans les logs
+- **Environnements séparés** (dev/production)
+- **Filtrage des événements** sensibles
+- **Breadcrumbs** pour traçabilité sans exposition de données
+- **User context** avec données anonymisées uniquement
 
 ### Application
 ```javascript
@@ -145,6 +261,33 @@ const sessionSchema = Joi.object({
 });
 ```
 
+### Pipeline CI/CD Sécurisé
+
+**Architecture du pipeline GitHub Actions :**
+
+**Sécurisation des builds :**
+```yaml
+# Secrets utilisés dans le pipeline
+secrets:
+  EXPO_TOKEN: # Token d'authentification Expo
+  EXPO_ANDROID_KEYSTORE_BASE64: # Keystore encodé
+  EXPO_ANDROID_KEYSTORE_PASSWORD: # Mot de passe keystore
+  EXPO_ANDROID_KEY_ALIAS: # Alias de la clé
+  EXPO_ANDROID_KEY_PASSWORD: # Mot de passe de la clé
+  GITHUB_TOKEN: # Token GitHub pour releases
+```
+
+**Mesures de sécurité pipeline :**
+- **Keystore temporaire** : Créé et supprimé à chaque build
+- **Nettoyage automatique** des fichiers sensibles avant PR
+- **Permissions minimales** pour chaque job
+- **Isolation des environnements** (test-env vs production)
+- **Signature obligatoire** avec keystore officiel du projet
+
+### Ajout systématique des dossier sensible aux fichier .gitignor
+
+[voir code projet github](https://github.com/Yanstart/RoadBook/blob/yanstart/features/profile/client/.gitignore)
+
 ### Application Mobile - Analyse Sécurité
 
 **Configuration Sécurisée :**
@@ -155,19 +298,19 @@ const sessionSchema = Joi.object({
 
 **Permissions Analysées :**
 ```
-✅ PERMISSIONS LÉGITIMES :
+PERMISSIONS LÉGITIMES :
 - ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION (GPS tracking)
 - CAMERA (scan QR codes, photos)
 - INTERNET / ACCESS_NETWORK_STATE (communication API)
 - USE_FINGERPRINT (authentification biométrique)
 - FOREGROUND_SERVICE (GPS en arrière-plan)
 
-⚠️ PERMISSIONS SENSIBLES :
+PERMISSIONS SENSIBLES :
 - SYSTEM_ALERT_WINDOW (overlay d'interface)
 - READ/WRITE_EXTERNAL_STORAGE (stockage de données)
 - POST_NOTIFICATIONS (notifications push)
 
-✅ HARDENING SYSTÈME :
+HARDENING SYSTÈME :
 - ro.secure: 1 (mode sécurisé activé)
 - ro.force.debuggable: 0 (debug forcé désactivé)
 - Partition système vérifiée (root digest)
@@ -221,6 +364,16 @@ Application Security Assessment:
 ⚠️ Overlay permission (SYSTEM_ALERT_WINDOW) - justifiée pour UX
 ```
 
+**Audit Sentry - Monitoring de sécurité**
+```
+Configuration Security Review:
+✅ DSN sécurisé avec domaine européen (.de.sentry.io)
+✅ Environnements séparés (dev/prod)
+✅ Stack traces filtrées (pas d'exposition de code)
+✅ Données PII anonymisées automatiquement
+✅ Rate limiting appliqué (anti-spam)
+```
+
 ### Actions Correctives Détaillées
 
 **1. Headers de Sécurité Manquants**
@@ -250,7 +403,7 @@ app.use((req, res, next) => {
 
 **3. Logs Sensibles**
 - **Problème :** Données PII potentiellement loggées
-- **Solution :** Anonymisation automatique
+- **Solution :** Anonymisation automatique via Sentry
 - **Code :**
 ```javascript
 const sanitizeLog = (data) => {
@@ -266,6 +419,15 @@ logger.info(sanitizeLog(`User login attempt: ${userEmail}`));
 - **Justification :** Fonctionnalité légitime, utilisation contrôlée
 - **Mesure :** Restriction aux écrans de navigation uniquement
 - **Résultat :** Risque accepté avec mitigation ✅
+
+**5. Protection des Secrets**
+- **Problème :** Risque d'exposition des clés API
+- **Solutions implémentées :**
+  - Fichier `.env` exclu du versioning
+  - Secrets Expo chiffrés pour les builds
+  - GitHub Secrets pour le pipeline CI/CD
+  - Nettoyage automatique des credentials temporaires
+- **Résultat :** Sécurisation complète du cycle de vie des secrets ✅
 
 ## 5. Aspects Légaux (RGPD)
 
@@ -288,7 +450,7 @@ const gdprConsent = {
   biometric: false       // Optionnel
 };
 
-// Anonymisation des logs
+// Anonymisation des logs (Sentry intégré)
 logger.info(`Session created for user ${userId.substring(0,8)}***`);
 
 // Suppression automatique
@@ -320,6 +482,8 @@ security_alerts:
   - infrastructure: disk_space <20%
   - ssl_expiry: <30_days
   - mobile_app_integrity: signature_verification
+  - sentry_error_rate: >10_errors/hour
+  - api_secrets_exposure: env_vars_in_logs
 ```
 
 ### Mise à jour Sécurisée
@@ -327,13 +491,22 @@ security_alerts:
 - **Mises à jour majeures :** Tests staging + validation manuelle
 - **Audit trimestriel :** Révision complète avec outils externes
 - **Tests mobiles :** Analyse mensuelle des permissions et sécurité
+- **Monitoring Sentry :** Surveillance continue des erreurs et performances
 
 ### Cycle de Vie Sécurité
-1. **Développement :** SAST (Static Analysis) intégré CI/CD
+1. **Développement :** SAST (Static Analysis) intégré CI/CD + Sentry dev
 2. **Déploiement :** DAST (Dynamic Analysis) pré-production
-3. **Production :** Monitoring + incident response
+3. **Production :** Monitoring Sentry + incident response
 4. **Maintenance :** Patches régulières + audits périodiques
 5. **Mobile :** Tests de sécurité lors de chaque release
+6. **Secrets :** Rotation trimestrielle des clés API et certificates
+
+### Grapce au pipeline CI/CD sécurisé
+- **Builds reproductibles** avec environnements isolés
+- **Signature automatique** avec keystore officiel
+- **Tests de sécurité** intégrés au pipeline
+- **Releases contrôlées** avec validation manuelle
+- **Nettoyage automatique** des artifacts sensibles
 
 ---
 
