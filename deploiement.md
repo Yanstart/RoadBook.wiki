@@ -1,66 +1,317 @@
-<html><body>
-<!--StartFragment--><html><head></head><body><h1>Déploiement et Hébergement - RoadBook</h1>
-<h2>1. Mise en Ligne de l'Application</h2>
-<p>✅ <strong>Application déployée</strong> : https://roadbook.onrender.com/<br>
-✅ <strong>Frontend accessible</strong> : Interface web responsive fonctionnelle<br>
-✅ <strong>API opérationnelle</strong> : Endpoints documentés et testables</p>
-<h2>2. Choix d'Hébergement et Justification</h2>
-<h3>Approche Initiale vs Solution Retenue</h3>
-<p><strong>Plan initial : Docker auto-hébergé</strong></p>
-<pre><code>Problèmes rencontrés :
+# Déploiement et Hébergement - RoadBook
+
+## 1. Mise en Ligne de l'Application
+
+✅ **Application déployée** : https://roadbook.onrender.com/  
+✅ **Frontend accessible** : Interface web responsive fonctionnelle  
+✅ **API opérationnelle** : Endpoints documentés et testables  
+✅ **Application mobile** : Build APK/AAB via EAS Build
+
+## 2. Choix d'Hébergement et Justification
+
+### Approche Initiale vs Solution Retenue
+
+**Plan initial : Docker auto-hébergé**
+```
+Problèmes rencontrés :
 ❌ Pas d'IP publique disponible
 ❌ Pas de serveur dédié 24/7
 ❌ Complexité infrastructure pour un POC
-</code></pre>
-<p><strong>Solution adoptée : Cloud PaaS</strong></p>
-<pre><code>✅ Render.com (backend)
+```
+
+**Solution adoptée : Cloud PaaS**
+```
+✅ Render.com (backend)
 ✅ Supabase (base de données PostgreSQL)
-✅ nous avons une app mobile (apk)
-</code></pre>
-<h3>Comparatif des Solutions</h3>
+✅ EAS Build (build mobile)
+✅ GitHub Actions (CI/CD)
+```
 
-Critère | Docker Auto-hébergé | Render + Supabase
--- | -- | --
-Coût | ~50€/mois (VPS) | 0€ (tier gratuit)
-Complexité | Élevée | Faible
-Disponibilité | Dépendante réseau local | 99.9% SLA
-Scalabilité | Manuelle | Automatique
-Maintenance | Complète | Gérée
+### Comparatif des Solutions
 
+| Critère | Docker Auto-hébergé | Render + Supabase + EAS |
+|---------|---------------------|--------------------------|
+| Coût | ~50€/mois (VPS) | 0€ (tier gratuit) |
+| Complexité | Élevée | Faible |
+| Disponibilité | Dépendante réseau local | 99.9% SLA |
+| Scalabilité | Manuelle | Automatique |
+| Maintenance | Complète | Gérée |
 
-<h2>3. Configuration d'Hébergement</h2>
-<h3>Render.com (Backend)</h3>
-<pre><code class="language-yaml">Service Type: Web Service
+## 3. Configuration d'Hébergement
+
+### Render.com (Backend)
+```yaml
+Service Type: Web Service
 Runtime: Node.js 18
 Instance: Free tier (512MB RAM, 0.1 CPU)
 Region: Oregon (US-West)
 Auto-deploy: Activé sur main branch
 Health Check: /api/health
-</code></pre>
-<p><strong>Avantages Render :</strong></p>
-<ul>
-<li>Déploiement Git automatique</li>
-<li>HTTPS gratuit</li>
-<li>Logs centralisés</li>
-<li>Variables d'environnement sécurisées</li>
-</ul>
-<h3>Supabase (Base de Données)</h3>
-<pre><code class="language-yaml">Database: PostgreSQL 14
+```
+
+**Avantages Render :**
+- Déploiement Git automatique
+- HTTPS gratuit
+- Logs centralisés
+- Variables d'environnement sécurisées
+
+### Supabase (Base de Données)
+```yaml
+Database: PostgreSQL 14
 Storage: 500MB (gratuit)
 Connections: 100 simultanées
 Backup: Automatique quotidien
 Region: EU-West (Dublin)
-</code></pre>
-<p><strong>Avantages Supabase :</strong></p>
-<ul>
-<li>PostgreSQL managed</li>
-<li>Interface d'administration</li>
-<li>API REST auto-générée</li>
-<li>Conformité RGPD (serveurs EU)</li>
-</ul>
-<h2>4. Configuration Serveur</h2>
-<h3>Variables d'Environnement</h3>
-<pre><code class="language-bash"># Base de données
+```
+
+**Avantages Supabase :**
+- PostgreSQL managed
+- Interface d'administration
+- API REST auto-générée
+- Conformité RGPD (serveurs EU)
+
+### EAS Build (Application Mobile)
+```yaml
+Build Service: Expo Application Services
+Android: APK + AAB builds
+Distribution: GitHub Releases
+Credentials: Local keystore management
+```
+
+## 4. Coûts des APIs Externes
+
+### APIs Utilisées et Tarification
+
+| Service | Usage | Coût Actuel | Limite Gratuite | Coût Production |
+|---------|-------|-------------|-----------------|-----------------|
+| **Firebase** | Auth + Storage | 0€ | 50K MAU | ~20€/mois |
+| **Geoapify** | Géolocalisation | 0€ | 3K req/jour | ~15€/mois |
+| **OpenWeather** | Météo | 0€ | 1K req/jour | ~10€/mois |
+| **Sentry** | Monitoring erreurs | 0€ | 5K erreurs/mois | ~26€/mois |
+| **Expo Push** | Notifications | 0€ | Illimité gratuit | 0€ |
+
+**Total API costs : 0€/mois (dev) → ~71€/mois (production)**
+
+### Stratégie d'Optimisation des Coûts
+- **Cache local** : Réduction des appels API météo
+- **Géolocalisation batch** : Grouper les requêtes
+- **Sentry sampling** : 10% en production
+- **Firebase optimization** : Cleanup utilisateurs inactifs
+
+## 5. Versionning et Déploiement
+
+### Stratégie de Versionning
+Le projet utilise **Semantic Versioning** avec `standard-version` :
+
+```json
+{
+  "scripts": {
+    "release": "standard-version",
+    "release:minor": "standard-version --release-as minor",
+    "release:patch": "standard-version --release-as patch", 
+    "release:major": "standard-version --release-as major",
+    "push-release": "git push --follow-tags origin test-env",
+    "full-release": "yarn release && yarn push-release"
+  }
+}
+```
+
+### Configuration Versionning (.versionrc.json)
+```json
+{
+  "bumpFiles": [
+    "package.json",
+    "package-lock.json",
+    {
+      "filename": "app.config.js",
+      "updater": "./version-updater.js"
+    }
+  ],
+  "scripts": {
+    "prerelease": "echo 'Dernière version :' && git describe --tags --abbrev=0"
+  }
+}
+```
+
+### Workflow Git pour Déploiement
+Référence complète : [Git Workflow Wiki](https://github.com/yanstart/roadbook/wiki/git)
+
+**Branches principales :**
+- `main` : Production stable
+- `test-env` : Environnement de test
+- `feature/*` : Développement features
+
+## 6. Pipelines de Déploiement
+
+### Pipeline Test Environment
+```yaml
+name: Test Env Release
+triggers:
+  - push: test-env branch
+  - tags: v[0-9]+.0.0
+
+jobs:
+  build: # EAS Build + Local APK
+  package: # AAB → APK conversion
+  release: # GitHub Release (prerelease)
+  create_pr: # Auto-PR vers main
+```
+
+### EAS Build Configuration
+```json
+{
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal"
+    },
+    "production": {
+      "autoIncrement": true,
+      "distribution": "store",
+      "credentialsSource": "local",
+      "android": {
+        "buildType": "app-bundle",
+        "gradleCommand": ":app:bundleRelease"
+      }
+    }
+  }
+}
+```
+
+### Pipeline Production (À implémenter)
+```yaml
+name: Production Deploy
+on:
+  push:
+    branches: [main]
+    tags: [v*]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Unit Tests
+        run: npm test
+      - name: E2E Tests  
+        run: npm run test:e2e
+      
+  deploy-backend:
+    needs: test
+    steps:
+      - name: Deploy to Render
+        run: curl -X POST ${{ secrets.RENDER_WEBHOOK }}
+        
+  deploy-mobile:
+    needs: test
+    steps:
+      - name: EAS Build Production
+        run: eas build --platform all --profile production
+      - name: Submit to Stores
+        run: eas submit --platform all
+        
+  notify:
+    needs: [deploy-backend, deploy-mobile]
+    steps:
+      - name: Slack Notification
+        run: |
+          curl -X POST ${{ secrets.SLACK_WEBHOOK }} \
+          -d "text=🚀 RoadBook v${{ github.ref_name }} déployé"
+```
+
+## 7. Monitoring et Observabilité
+
+### Monitoring en Production
+
+**Services de Monitoring :**
+- **Render Metrics** : CPU, RAM, Response Time
+- **Supabase Dashboard** : DB connections, queries/sec
+- **Sentry** : Error tracking, performance monitoring
+- **UptimeRobot** : Availability monitoring (gratuit)
+
+### Configuration Sentry
+```javascript
+// app.config.js
+sentry: {
+  organization: "roadbookCorp",
+  project: "roadbook",
+  dsn: process.env.SENTRY_DSN
+},
+hooks: {
+  postPublish: [{
+    file: "sentry-expo/upload-sourcemaps",
+    config: {
+      organization: "roadbookCorp",
+      project: "roadbook"
+    }
+  }]
+}
+```
+
+### Alertes Configurées
+```
+✅ Service down (>5min) → Email + Slack
+✅ Database connections >80% → Slack
+✅ Response time >2s → Dashboard
+✅ SSL expiration <30 days → Email
+✅ API rate limits >90% → Slack
+✅ Mobile crash rate >1% → Sentry
+```
+
+### Logs et Métriques
+- **Backend Logs** : Render centralisé
+- **Mobile Crashes** : Sentry + Expo Crashlytics
+- **User Analytics** : Firebase Analytics
+- **Performance** : Render metrics + Sentry Performance
+
+## 8. Processus de Bug Reporting
+
+### GitHub Issues Template
+Le projet intègre un système de bug report automatisé :
+
+```yaml
+# .github/ISSUE_TEMPLATE/bug_report.yml
+name: "Bug Report"
+description: "Signaler un bug dans l'application RoadBook"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Description du bug
+  - type: input
+    id: version
+    attributes:
+      label: Version de l'app
+  - type: dropdown
+    id: platform
+    attributes:
+      options: [Android, iOS, Web]
+```
+
+### Integration App → Bug Report
+Dans `AppInfo.tsx`, l'utilisateur peut directement créer un bug report :
+
+```typescript
+const openBugReport = () => {
+  const email = 'HE202326@students.ephec.be';
+  const subject = 'Bug Report - RoadBook';
+  const body = `
+App Version: ${Constants.expoConfig?.version}
+Platform: ${Platform.OS}
+Device: ${Constants.deviceName}`;
+  
+  Linking.openURL(`mailto:${email}?subject=${subject}&body=${body}`);
+};
+```
+
+## 9. Configuration Serveur
+
+### Variables d'Environnement
+```bash
+# Base de données
 DATABASE_URL=postgresql://user:pass@db.supabase.co:5432/postgres
 
 # Authentification
@@ -68,9 +319,10 @@ JWT_SECRET=******************
 JWT_EXPIRES_IN=24h
 REFRESH_TOKEN_SECRET=******************
 
-# API externes
+# APIs externes
 FIREBASE_API_KEY=******************
 GEOAPIFY_API_KEY=******************
+GEOAPIFY_API_KEY2=******************
 WEATHER_API_KEY=******************
 SENTRY_DSN=******************
 
@@ -78,169 +330,84 @@ SENTRY_DSN=******************
 NODE_ENV=production
 PORT=10000
 CORS_ORIGIN=https://roadbook-app.netlify.app
-</code></pre>
-<h3>Justification Configuration</h3>
-<ul>
-<li><strong>RAM 512MB</strong> : Suffisant pour API Node.js légère</li>
-<li><strong>PostgreSQL</strong> : Base relationnelle pour intégrité données</li>
-<li><strong>HTTPS obligatoire</strong> : Sécurité et conformité</li>
-<li><strong>EU Region</strong> : Conformité RGPD</li>
-</ul>
-<h2>5. Coûts des APIs Externes</h2>
-<h3>Firebase (Authentification et Stockage)</h3>
-<ul>
-<li><strong>Tier gratuit</strong> : 10 000 vérifications/mois</li>
-<li><strong>Authentification</strong> : Illimitée pour les fonctionnalités de base</li>
-<li><strong>Stockage</strong> : 5GB gratuits</li>
-<li><strong>Évolution</strong> : Plan Blaze (pay-as-you-go)</li>
-</ul>
-<h3>Geoapify (Géolocalisation et Cartes)</h3>
-<ul>
-<li><strong>Tier gratuit</strong> : 3 000 requêtes/jour</li>
-<li><strong>Géocodage</strong> : Plusieurs milliers de requêtes/mois</li>
-<li><strong>Limite technique</strong> : Jusqu'à 30 requêtes/sec</li>
-<li><strong>Évolution</strong> : Plans à partir de 5€/mois</li>
-</ul>
-<h3>Visual Crossing Weather API</h3>
-<ul>
-<li><strong>Tier gratuit</strong> : 1 000 requêtes/jour</li>
-<li><strong>Tarification</strong> : 0.0001$/requête supplémentaire</li>
-<li><strong>Historique</strong> : 10 ans de données incluses</li>
-<li><strong>Évolution</strong> : Plans à partir de 10$/mois</li>
-</ul>
-<h3>Sentry (Monitoring d'Erreurs)</h3>
-<ul>
-<li><strong>Tier gratuit</strong> : 5 000 erreurs/mois</li>
-<li><strong>Utilisateurs</strong> : 1 développeur inclus</li>
-<li><strong>Rétention</strong> : 30 jours</li>
-<li><strong>Évolution</strong> : Plan Team à 26$/mois</li>
-</ul>
-<h3>Synthèse Coûts APIs</h3>
-<p><strong>Phase actuelle (développement) : 0€/mois</strong></p>
-<ul>
-<li>Toutes les APIs dans leurs tiers gratuits</li>
-<li>Largement suffisant pour les tests et développement</li>
-</ul>
-<p><strong>Projection production :</strong></p>
-<ul>
-<li>Firebase : 0-50€/mois selon usage</li>
-<li>Geoapify : 5-25€/mois</li>
-<li>Weather API : 10-30€/mois</li>
-<li>Sentry : 26€/mois</li>
-<li><strong>Total APIs : ~50-130€/mois en production</strong></li>
-</ul>
-<h2>6. Processus de Déploiement</h2>
-<h3>Déploiement Manuel Actuel</h3>
-<pre><code class="language-bash"># 1. Push sur GitHub
-git push origin main
+```
 
-# 2. Auto-déploiement Render (webhook GitHub)
-# - Build automatique
-# - Tests (si configurés)
-# - Mise en production
+### Justification Configuration
+- **RAM 512MB** : Suffisant pour API Node.js légère
+- **PostgreSQL** : Base relationnelle pour intégrité données
+- **HTTPS obligatoire** : Sécurité et conformité
+- **EU Region** : Conformité RGPD
+- **Local Credentials** : Sécurité keystore Android
 
-# 3. Vérification
-curl https://roadbook-backend.onrender.com/api/health
-</code></pre>
-<h3>Étapes de Déploiement</h3>
-<ol>
-<li><strong>Build</strong> : <code>npm run build</code> (TypeScript → JavaScript)</li>
-<li><strong>Dependencies</strong> : <code>npm ci --production</code></li>
-<li><strong>Database</strong> : Migrations Prisma automatiques</li>
-<li><strong>Start</strong> : <code>npm start</code> (PM2 en production)</li>
-<li><strong>Health Check</strong> : Vérification endpoint <code>/api/health</code></li>
-</ol>
-<h2>7. CI/CD Prévu (À implémenter)</h2>
-<h3>Pipeline GitHub Actions</h3>
-<pre><code class="language-yaml">name: Deploy to Production
-on:
-  push:
-    branches: [main]
+## 10. Coûts et Évolutivité
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Run tests
-        run: npm test
-      
-  deploy-backend:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to Render
-        run: curl -X POST ${{ secrets.RENDER_WEBHOOK }}
-        
-  deploy-frontend:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to Netlify
-        run: npm run deploy
-</code></pre>
-<h3>Automatisation Complète</h3>
-<p><strong>Trigger :</strong> Merge sur <code>main</code><br>
-<strong>Actions automatiques :</strong></p>
-<ol>
-<li>Tests unitaires et intégration</li>
-<li>Build et validation</li>
-<li>Déploiement backend (Render)</li>
-<li>Déploiement frontend (Netlify)</li>
-<li>Tests smoke post-déploiement</li>
-<li>Notification équipe (Slack/Discord)</li>
-</ol>
-<h3>Stratégie de Rollback</h3>
-<pre><code class="language-bash"># Rollback automatique si health check échoue
-if ! curl -f https://roadbook-backend.onrender.com/api/health; then
-  # Rollback vers version précédente
+### Coût Actuel : 0€/mois
+- Render Free Tier : 750h/mois
+- Supabase Free : 500MB + 100 connexions  
+- EAS Build : 30 builds/mois gratuits
+- APIs : Dans les limites gratuites
+
+### Évolution Tarifaire Prévue
+```
+Infrastructure:
+- Render Pro: 25$/mois (RAM 2GB, SLA 99.9%)
+- Supabase Pro: 25$/mois (8GB, 500 connexions)
+
+APIs externes:
+- Firebase: ~20€/mois
+- Geoapify: ~15€/mois  
+- OpenWeather: ~10€/mois
+- Sentry: ~26€/mois
+
+Total Production: ~121€/mois (~110€)
+```
+
+### Stratégie de Scalabilité
+- **Horizontal** : Load balancer Render + multiple instances
+- **Database** : Connection pooling + read replicas
+- **Cache** : Redis layer (Render Redis addon)
+- **CDN** : Cloudflare pour assets statiques
+- **Mobile** : EAS Build automation + store deployment
+
+## 11. Automatisation Complète
+
+### Déploiement Automatisé
+**Trigger :** Merge sur `main`
+**Actions automatiques :**
+1. Tests unitaires et intégration
+2. Build et validation
+3. Déploiement backend (Render)
+4. Build mobile (EAS)
+5. Tests smoke post-déploiement
+6. Notification équipe (Slack)
+7. Release notes automatiques
+
+### Stratégie de Rollback
+```bash
+# Rollback automatique si health check échoue
+if ! curl -f https://roadbook.onrender.com/api/health; then
   render rollback --service=roadbook-backend
+  
+  # Notification équipe
+  slack-notify "⚠️ Rollback automatique effectué"
 fi
-</code></pre>
-<h2>8. Monitoring et Observabilité</h2>
-<h3>Logs et Métriques</h3>
-<ul>
-<li><strong>Render Logs</strong> : Centralisation automatique</li>
-<li><strong>Supabase Metrics</strong> : Dashboard intégré</li>
-<li><strong>Uptime Monitoring</strong> : UptimeRobot (gratuit)</li>
-<li><strong>Error Tracking</strong> : Sentry (intégration prévue)</li>
-</ul>
-<h3>Alertes Configurées</h3>
-<pre><code>✅ Service down (&gt;5min) → Email
-✅ Database connections &gt;80% → Slack
-✅ Response time &gt;2s → Dashboard
-✅ SSL expiration &lt;30 days → Email
-</code></pre>
-<h2>9. Coûts et Évolutivité</h2>
-<h3>Coût Actuel : 0€/mois</h3>
-<ul>
-<li>Render Free Tier : 750h/mois</li>
-<li>Supabase Free : 500MB + 100 connexions</li>
-<li>Domaine : Subdomain render gratuit</li>
-<li><strong>APIs : 0€/mois (tiers gratuits)</strong></li>
-</ul>
-<h3>Évolution Tarifaire Prévue</h3>
-<pre><code>Infrastructure :
-Render Pro : 25$/mois (RAM 2GB, SLA 99.9%)
-Supabase Pro : 25$/mois (8GB, 500 connexions)
-CDN Cloudflare : Gratuit
+```
 
-APIs Production :
-Firebase : 0-50€/mois
-Geoapify : 5-25€/mois  
-Weather API : 10-30€/mois
-Sentry : 26€/mois
+## 12. Fonctionnalités Utilisateur pour le Déploiement
 
-Total Production : ~100-180€/mois
-</code></pre>
-<h3>Scalabilité</h3>
-<ul>
-<li><strong>Horizontal</strong> : Load balancer Render</li>
-<li><strong>Database</strong> : Connection pooling + read replicas</li>
-<li><strong>Cache</strong> : Redis layer (Render Redis)</li>
-<li><strong>CDN</strong> : Assets statiques Cloudflare</li>
-</ul>
-<hr>
-<p><strong>Résultat</strong> : Déploiement réussi avec infrastructure cloud professionnelle à coût zéro pour le POC (infrastructure + APIs), évolutive vers production avec budget maîtrisé (~100-180€/mois).</p></body></html><!--EndFragment-->
-</body>
-</html>
+### Page AppInfo
+L'application inclut une page d'informations (`AppInfo.tsx`) qui :
+- Affiche la version actuelle
+- Permet de consulter les dernières releases GitHub
+- Offre un lien direct pour signaler des bugs
+- Montre les informations de debug (plateforme, device)
+
+### Features Intégrées
+- **About Us** : Informations sur l'équipe et le projet
+- **Share Screen** : Partage de trajets et données
+- **Version Tracking** : Suivi automatique des versions via l'API GitHub
+- **Bug Reporting** : Email pré-rempli avec contexte technique
+
+---
+
+**Résultat** : Infrastructure de déploiement complète, professionnelle et automatisée, avec monitoring intégré, coût maîtrisé et scalabilité assurée pour la croissance du projet RoadBook.
