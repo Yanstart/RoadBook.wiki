@@ -1,5 +1,4 @@
-<html>
-<body>
+<html><body>
 <!--StartFragment--><html><head></head><body><h1>Déploiement et Hébergement - RoadBook</h1>
 <h2>1. Mise en Ligne de l'Application</h2>
 <p>✅ <strong>Application déployée</strong> : https://roadbook.onrender.com/<br>
@@ -70,8 +69,10 @@ JWT_EXPIRES_IN=24h
 REFRESH_TOKEN_SECRET=******************
 
 # API externes
-OPENWEATHER_API_KEY=******************
-GEMINI_API_KEY=******************
+FIREBASE_API_KEY=******************
+GEOAPIFY_API_KEY=******************
+WEATHER_API_KEY=******************
+SENTRY_DSN=******************
 
 # Configuration
 NODE_ENV=production
@@ -85,7 +86,50 @@ CORS_ORIGIN=https://roadbook-app.netlify.app
 <li><strong>HTTPS obligatoire</strong> : Sécurité et conformité</li>
 <li><strong>EU Region</strong> : Conformité RGPD</li>
 </ul>
-<h2>5. Processus de Déploiement</h2>
+<h2>5. Coûts des APIs Externes</h2>
+<h3>Firebase (Authentification et Stockage)</h3>
+<ul>
+<li><strong>Tier gratuit</strong> : 10 000 vérifications/mois</li>
+<li><strong>Authentification</strong> : Illimitée pour les fonctionnalités de base</li>
+<li><strong>Stockage</strong> : 5GB gratuits</li>
+<li><strong>Évolution</strong> : Plan Blaze (pay-as-you-go)</li>
+</ul>
+<h3>Geoapify (Géolocalisation et Cartes)</h3>
+<ul>
+<li><strong>Tier gratuit</strong> : 3 000 requêtes/jour</li>
+<li><strong>Géocodage</strong> : Plusieurs milliers de requêtes/mois</li>
+<li><strong>Limite technique</strong> : Jusqu'à 30 requêtes/sec</li>
+<li><strong>Évolution</strong> : Plans à partir de 5€/mois</li>
+</ul>
+<h3>Visual Crossing Weather API</h3>
+<ul>
+<li><strong>Tier gratuit</strong> : 1 000 requêtes/jour</li>
+<li><strong>Tarification</strong> : 0.0001$/requête supplémentaire</li>
+<li><strong>Historique</strong> : 10 ans de données incluses</li>
+<li><strong>Évolution</strong> : Plans à partir de 10$/mois</li>
+</ul>
+<h3>Sentry (Monitoring d'Erreurs)</h3>
+<ul>
+<li><strong>Tier gratuit</strong> : 5 000 erreurs/mois</li>
+<li><strong>Utilisateurs</strong> : 1 développeur inclus</li>
+<li><strong>Rétention</strong> : 30 jours</li>
+<li><strong>Évolution</strong> : Plan Team à 26$/mois</li>
+</ul>
+<h3>Synthèse Coûts APIs</h3>
+<p><strong>Phase actuelle (développement) : 0€/mois</strong></p>
+<ul>
+<li>Toutes les APIs dans leurs tiers gratuits</li>
+<li>Largement suffisant pour les tests et développement</li>
+</ul>
+<p><strong>Projection production :</strong></p>
+<ul>
+<li>Firebase : 0-50€/mois selon usage</li>
+<li>Geoapify : 5-25€/mois</li>
+<li>Weather API : 10-30€/mois</li>
+<li>Sentry : 26€/mois</li>
+<li><strong>Total APIs : ~50-130€/mois en production</strong></li>
+</ul>
+<h2>6. Processus de Déploiement</h2>
 <h3>Déploiement Manuel Actuel</h3>
 <pre><code class="language-bash"># 1. Push sur GitHub
 git push origin main
@@ -106,7 +150,7 @@ curl https://roadbook-backend.onrender.com/api/health
 <li><strong>Start</strong> : <code>npm start</code> (PM2 en production)</li>
 <li><strong>Health Check</strong> : Vérification endpoint <code>/api/health</code></li>
 </ol>
-<h2>6. CI/CD Prévu (À implémenter)</h2>
+<h2>7. CI/CD Prévu (À implémenter)</h2>
 <h3>Pipeline GitHub Actions</h3>
 <pre><code class="language-yaml">name: Deploy to Production
 on:
@@ -153,7 +197,7 @@ if ! curl -f https://roadbook-backend.onrender.com/api/health; then
   render rollback --service=roadbook-backend
 fi
 </code></pre>
-<h2>7. Monitoring et Observabilité</h2>
+<h2>8. Monitoring et Observabilité</h2>
 <h3>Logs et Métriques</h3>
 <ul>
 <li><strong>Render Logs</strong> : Centralisation automatique</li>
@@ -167,18 +211,27 @@ fi
 ✅ Response time &gt;2s → Dashboard
 ✅ SSL expiration &lt;30 days → Email
 </code></pre>
-<h2>8. Coûts et Évolutivité</h2>
+<h2>9. Coûts et Évolutivité</h2>
 <h3>Coût Actuel : 0€/mois</h3>
 <ul>
 <li>Render Free Tier : 750h/mois</li>
 <li>Supabase Free : 500MB + 100 connexions</li>
 <li>Domaine : Subdomain render gratuit</li>
+<li><strong>APIs : 0€/mois (tiers gratuits)</strong></li>
 </ul>
 <h3>Évolution Tarifaire Prévue</h3>
-<pre><code>Render Pro (25$/mois) : RAM 2GB, SLA 99.9%
-Supabase Pro (25$/mois) : 8GB, 500 connexions
+<pre><code>Infrastructure :
+Render Pro : 25$/mois (RAM 2GB, SLA 99.9%)
+Supabase Pro : 25$/mois (8GB, 500 connexions)
 CDN Cloudflare : Gratuit
-Total Production : ~50$/mois
+
+APIs Production :
+Firebase : 0-50€/mois
+Geoapify : 5-25€/mois  
+Weather API : 10-30€/mois
+Sentry : 26€/mois
+
+Total Production : ~100-180€/mois
 </code></pre>
 <h3>Scalabilité</h3>
 <ul>
@@ -188,6 +241,6 @@ Total Production : ~50$/mois
 <li><strong>CDN</strong> : Assets statiques Cloudflare</li>
 </ul>
 <hr>
-<p><strong>Résultat</strong> : Déploiement réussi avec infrastructure cloud professionnelle à coût zéro pour le POC, évolutive vers production avec budget maîtrisé.</p></body></html><!--EndFragment-->
+<p><strong>Résultat</strong> : Déploiement réussi avec infrastructure cloud professionnelle à coût zéro pour le POC (infrastructure + APIs), évolutive vers production avec budget maîtrisé (~100-180€/mois).</p></body></html><!--EndFragment-->
 </body>
 </html>
