@@ -1,5 +1,14 @@
-# Résumé coaching 5.a - Firebase
+# Résumé coaching 5.a
 
+```diff
+
++ Qu'avez vous comme données dans Firebase ? Quel est le format ?
+
++ Comment enregistrez-vous les données ? A la main ? Avec l'application ? Avec le projet d'électronique ?
+
++ Comment récupérez-vous les données ?
+
+```
 ## 1. Données stockées dans Firebase
 
 Notre projet utilise Firebase principalement pour stocker des données communautaires et des informations lourdes qui ne conviennent pas à notre base de données relationnelle PostgreSQL. Les données sont organisées en plusieurs collections Firestore.
